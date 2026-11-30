@@ -3,6 +3,14 @@
   "outputDirectory": "public",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        { "type": "host", "value": "maxwell-operations-toolkit-het2\\.vercel\\.app" }
+      ],
+      "destination": "https://maxwell-operations-toolkit.vercel.app/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         { "type": "host", "value": "maxwell-operations-toolkit-het2\\.vercel\\.app" }
