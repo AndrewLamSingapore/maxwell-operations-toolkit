@@ -1,0 +1,70 @@
+# Maxwell Operations Toolkit
+
+**Milestone 1: runnable Python container quotation estimator**
+
+An original learning project for **Maxwell Excel Service Pte. Ltd.**, Singapore. It translates Python fundamentals—input, strings, loops, functions, validation, error handling and testing—into a transparent container-handling estimator. This is an **illustrative prototype**, not a commercial quoting system or deployed AI product.
+
+## Features
+
+- 20ft and 40ft container job scoping; stuffing or unstuffing.
+- Operator-entered cartons, SKU count, crew size and handling category.
+- Clear errors for incomplete, negative, nonnumeric or inconsistent inputs.
+- Configurable demonstration assumptions, separated from the calculation code.
+- Explainable worker-hour, billable-hour, labour, mobilisation and markup breakdown.
+- Interactive mode and JSON output for later dashboard/cloud integration.
+- No account, database, telemetry or customer identifiers. **No data is stored.**
+
+## Run in Python or VS Code
+
+1. Install Python 3.10 or newer.
+2. Open this folder in VS Code or a terminal.
+3. Run:
+
+   ```bash
+   python -m maxwell_toolkit
+   ```
+
+4. Enter job details at the prompts. The program prints an illustrative estimate.
+
+Or run a single job with flags:
+
+```bash
+python -m maxwell_toolkit --operation unstuff --size 40ft --cartons 800 --skus 20 --crew 4 --special-handling
+```
+
+For future integrations, use `--json`:
+
+```bash
+python -m maxwell_toolkit --operation stuff --size 20ft --cartons 200 --skus 5 --crew 3 --json
+```
+
+The demo configuration is in [`config/demo_policy.json`](config/demo_policy.json). **All amounts and throughput assumptions are invented for teaching. They are not Maxwell's actual rates or job performance.** For local experiments, make a separate `config/private_*.json` (ignored by Git) and pass it using `--policy PATH`. Never commit actual commercial rates or customer data.
+
+## Run tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+No third-party package is required to run the tool or its tests. The optional `pyproject.toml` lets you install a `maxwell-quote` command later using `pip install -e .`.
+
+## Scope and limitations
+
+- The `container_size` and `operation` are recorded for job context; no hidden size-based price multiplier is applied.
+- Worker-hour assumptions are intentionally simplified. No route, site access, waiting, equipment, unloading height, overtime or actual productivity measurement is used.
+- GST, waiting and site-specific charges are excluded. All totals need commercial review.
+- The application is **not connected** to Maxwell's live operations, Authority Engine website, LinkedIn, GitHub Actions or a production cloud service.
+- Any future public calculator should require reviewed rates, permissions and security controls before client use.
+
+Read [Calculation assumptions](docs/ASSUMPTIONS.md) and [Safe-publication guidelines](SECURITY.md) before extending it.
+
+## Roadmap
+
+- [x] **M1:** Interactive CLI, transparent policy, validation, automated tests.
+- [ ] **M2:** Compare against permissioned, anonymised historical job records and revise assumptions.
+- [ ] **M3:** Operator-only browser interface and job log, with authentication and audit events.
+- [ ] **M4:** Secure cloud deployment, monitoring and backup procedure.
+- [ ] **M5:** Controlled forecasting experiments; publish only independently verified outcomes.
+
+**Company website:** [Maxwell Excel Service Pte. Ltd.](https://authority-engine-app.vercel.app/maxwell-excel)
+
