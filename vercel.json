@@ -1,4 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        { "type": "host", "value": "maxwell-operations-toolkit-het2\\.vercel\\.app" }
+      ],
+      "destination": "https://maxwell-operations-toolkit.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
 }
