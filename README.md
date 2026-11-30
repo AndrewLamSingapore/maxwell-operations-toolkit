@@ -53,7 +53,7 @@ No third-party package is required to run the tool or its tests. The optional `p
 - The `container_size` and `operation` are recorded for job context; no hidden size-based price multiplier is applied.
 - Worker-hour assumptions are intentionally simplified. No route, site access, waiting, equipment, unloading height, overtime or actual productivity measurement is used.
 - GST, waiting and site-specific charges are excluded. All totals need commercial review.
-- The application is **not connected** to Maxwell's live operations, Authority Engine website, LinkedIn, GitHub Actions or a production cloud service.
+- The Python application is **not connected** to Maxwell's live operations, customer data or a production cloud service. Its GitHub Actions workflow runs automated tests; the Authority Engine website presents a separate, browser-only workload demonstration using the same invented throughput assumptions.
 - Any future public calculator should require reviewed rates, permissions and security controls before client use.
 
 Read [Calculation assumptions](docs/ASSUMPTIONS.md) and [Safe-publication guidelines](SECURITY.md) before extending it.
@@ -66,5 +66,5 @@ Read [Calculation assumptions](docs/ASSUMPTIONS.md) and [Safe-publication guidel
 - [ ] **M4:** Secure cloud deployment, monitoring and backup procedure.
 - [ ] **M5:** Controlled forecasting experiments; publish only independently verified outcomes.
 
-**Company website:** [Maxwell Excel Service Pte. Ltd.](https://authority-engine-app.vercel.app/maxwell-excel)
+**Company website and browser demonstration:** [Maxwell Excel Service Pte. Ltd.](https://authority-engine-app.vercel.app/maxwell-excel)
 
