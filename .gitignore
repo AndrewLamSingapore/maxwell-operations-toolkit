@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+.coverage
+htmlcov/
+config/private_*.json
+data/private/
+data/customer/
+*.csv
+*.xlsx
+*.xls
+
