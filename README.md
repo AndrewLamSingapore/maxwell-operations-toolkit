@@ -13,7 +13,7 @@ An original learning project for **Maxwell Excel Service Pte. Ltd.**, Singapore.
 - [Company services and business enquiries](https://authority-engine-app.vercel.app/maxwell-excel)
 - [Maxwell LinkedIn company profile](https://www.linkedin.com/company/maxwell-excel-service-pte-ltd/)
 
-Operational analytics and AI-assisted planning are exploratory development directions. This open-source toolkit uses invented teaching assumptions and is **not** a live commercial quotation system.
+Operational analytics and AI-assisted planning are exploratory development directions. This learning toolkit uses invented teaching assumptions and is **not** a live commercial quotation system.
 
 ## Features
 
