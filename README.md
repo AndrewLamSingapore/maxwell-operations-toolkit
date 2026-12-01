@@ -68,3 +68,13 @@ Read [Calculation assumptions](docs/ASSUMPTIONS.md) and [Safe-publication guidel
 
 **Company website and browser demonstration:** [Maxwell Excel Service Pte. Ltd.](https://authority-engine-app.vercel.app/maxwell-excel)
 
+## Maxwell business enquiries
+
+For commercial container stuffing or unstuffing work, contact **Maxwell Excel Service Pte. Ltd.** directly:
+
+- Telephone: [+65 9445 2260](tel:+6594452260)
+- Email: [maxwell1008acc@gmail.com](mailto:maxwell1008acc@gmail.com)
+- [Company LinkedIn page](https://www.linkedin.com/company/144171349/)
+
+The Python toolkit and browser workload demonstration remain educational prototypes, not commercial quotation tools.
+
