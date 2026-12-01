@@ -89,3 +89,8 @@ For commercial container stuffing or unstuffing work, contact **Maxwell Excel Se
 
 The Python toolkit and browser workload demonstration remain educational prototypes, not commercial quotation tools.
 
+## Cinematic experience standard
+
+[Shared Authority cinematic design standard](https://github.com/AndrewLamSingapore/authority-engine/blob/main/docs/CINEMATIC-STANDARD.md) · [Cinematic showcase source](https://github.com/AndrewLamSingapore/authority-engine/blob/main/src/pages/CinematicShowcase.jsx).
+
+The practical estimator and its explainable calculations remain the priority. Use restrained diagrams, clearly labelled synthetic examples and the separate public portfolio for visual storytelling. Do not use generated or edited imagery as proof of actual jobs or measured business outcomes.
