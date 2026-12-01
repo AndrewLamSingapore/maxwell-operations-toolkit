@@ -4,6 +4,15 @@
 
 An original learning project for **Maxwell Excel Service Pte. Ltd.**, Singapore. It translates Python fundamentals—input, strings, loops, functions, validation, error handling and testing—into a transparent container-handling estimator. This is an **illustrative prototype**, not a commercial quoting system or deployed AI product.
 
+## Company and services
+
+**Maxwell Excel Service Pte. Ltd.** (Singapore UEN **202441264C**) supports job-based stuffing and unstuffing of **20ft and 40ft containers** in Singapore. Service quotations consider the operation, container quantity, SKU and handling complexity, work location, required date and site access or waiting conditions.
+
+- [Company services and business enquiries](https://authority-engine-app.vercel.app/maxwell-excel)
+- [Maxwell LinkedIn company profile](https://www.linkedin.com/company/maxwell-excel-service-pte-ltd/)
+
+Operational analytics and AI-assisted planning are exploratory development directions. This open-source toolkit uses invented teaching assumptions and is **not** a live commercial quotation system.
+
 ## Features
 
 - 20ft and 40ft container job scoping; stuffing or unstuffing.
