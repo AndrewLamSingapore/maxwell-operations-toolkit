@@ -1,5 +1,7 @@
 # Maxwell Operations Toolkit
 
+[**Open the published learning-project page**](https://maxwell-operations-toolkit.vercel.app/) · [**Try the separate browser demonstration**](https://authority-engine-app.vercel.app/maxwell-excel) · [**Inspect the Python source**](https://github.com/AndrewLamSingapore/maxwell-operations-toolkit)
+
 **Milestone 1: runnable Python container quotation estimator**
 
 An original learning project for **Maxwell Excel Service Pte. Ltd.**, Singapore. It translates Python fundamentals—input, strings, loops, functions, validation, error handling and testing—into a transparent container-handling estimator. This is an **illustrative prototype**, not a commercial quoting system or deployed AI product.
