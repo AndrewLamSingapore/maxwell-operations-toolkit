@@ -6,6 +6,18 @@
 
 An original learning project for **Maxwell Excel Service Pte. Ltd.**, Singapore. It translates Python fundamentals—input, strings, loops, functions, validation, error handling and testing—into a transparent container-handling estimator. This is an **illustrative prototype**, not a commercial quoting system or deployed AI product.
 
+## How it works — public engine and evidence
+
+**Explainable Python learning toolkit for 20ft/40ft container workload estimates, input validation and illustrative cost breakdowns.**
+
+**Decision/data flow:** Operator inputs → validation → illustrative throughput and worker-hours → billable hours, labour, mobilisation and markup → CLI/JSON output → separate commercial review.
+
+**Inspect the implementation:** [Demo policy](config/demo_policy.json), [assumptions](docs/ASSUMPTIONS.md), [Python implementation](maxwell_toolkit), [tests](tests).
+
+**Reproduce and understand the limits:** Run `python -m unittest discover -s tests -v`. Invented teaching assumptions; no actual rates, customer data, storage, GST, waiting charges or measured business outcomes.
+
+[Public CI history](https://github.com/AndrewLamSingapore/maxwell-operations-toolkit/actions) · [Reviewed source revision](https://github.com/AndrewLamSingapore/maxwell-operations-toolkit/tree/5ec27d91cf3b1b0ea45c322d436c96bb452fbe3d). Source, CI, deployment and independent outcomes are distinct. Public algorithms and tests are inspectable; private records, secrets and protected runtime contents remain protected. AI-assisted development is not a claim of unaided authorship.
+
 ## Company and services
 
 **Maxwell Excel Service Pte. Ltd.** (Singapore UEN **202441264C**) supports job-based stuffing and unstuffing of **20ft and 40ft containers** in Singapore. Service quotations consider the operation, container quantity, SKU and handling complexity, work location, required date and site access or waiting conditions.
