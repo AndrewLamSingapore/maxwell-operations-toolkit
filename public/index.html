@@ -36,6 +36,12 @@
     footer { padding: 28px 0; color: #5e747b; font-size: 13px; border-top: 1px solid #d9e3e2; }
     footer a { color: #174f66; }
     @media (max-width: 680px) { header .wrap { align-items: flex-start; flex-direction: column; gap: 6px; } main { padding-top: 57px; padding-bottom: 70px; } .cards { grid-template-columns: 1fr; } .actions { flex-direction: column; align-items: stretch; } .button { text-align: center; } }
+  
+    /* Distinct learning and commercial routes, with no pricing claims. */
+    .impact-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;padding:clamp(28px,6vw,70px);background:#102b38;color:#fff;min-height:420px;display:flex;flex-direction:column;justify-content:center}
+    .impact-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#102b38 0%,#102b38e8 58%,#102b3866 100%),repeating-linear-gradient(90deg,#234e5c 0 12px,#193b49 12px 20px)}
+    .impact-hero .eyebrow{color:#8de5d8}.impact-hero h1{font-size:clamp(38px,6.6vw,76px);max-width:14ch}.impact-hero .intro,.impact-note{color:#e4edee}.impact-hero .actions{margin-bottom:15px}.impact-hero .primary{background:#8de5d8;color:#102b38;border-color:#8de5d8}.impact-note{font-size:14px;margin:0;max-width:50ch}.commercial-path{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 0}.commercial-path h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px}.commercial-path p{margin:0 0 8px}.commercial-path .button{flex-shrink:0}
+    @media(max-width:680px){main{padding-top:25px}.impact-hero{min-height:0;padding:28px 20px}.commercial-path{align-items:stretch;flex-direction:column}.impact-hero h1{font-size:clamp(35px,10vw,52px)}}
   </style>
 </head>
 <body>
@@ -44,14 +50,14 @@
     <span class="company">Maxwell Excel Service Pte. Ltd. · Singapore</span>
   </div></header>
   <main class="wrap">
-    <p class="eyebrow">Open-source Python learning project</p>
-    <h1>Practical technology for container operations.</h1>
+    <section class="impact-hero" aria-labelledby="toolkit-title"><p class="eyebrow">Open-source Python learning project</p>
+    <h1 id="toolkit-title">Practical technology for container operations.</h1>
     <p class="intro">A transparent educational toolkit exploring 20ft and 40ft container stuffing and unstuffing workloads. Try the separate browser demonstration or examine the tested Python command-line source.</p>
     <div class="actions">
       <a class="button primary" href="https://authority-engine-app.vercel.app/maxwell-excel">Launch browser demonstration</a>
       <a class="button secondary" href="https://github.com/AndrewLamSingapore/maxwell-operations-toolkit">View Python source on GitHub</a>
     </div>
-    <section class="cards" aria-label="Toolkit overview">
+    <p class="impact-note">Educational estimates only. Commercial service quotations are confirmed separately.</p></section><div class="commercial-path"><div><p class="eyebrow">Commercial services · Singapore</p><h2>Need container handling?</h2><p>Discuss your cargo, location, schedule and scope with Maxwell Excel Service.</p></div><a class="button primary" href="https://authority-engine-app.vercel.app/contact?source=maxwell-excel">Request a service quotation</a></div><section class="cards" aria-label="Toolkit overview">
       <div class="card"><strong>20ft and 40ft workflows</strong><p>Explore workload inputs for container stuffing and unstuffing, including cartons, SKUs, crew size and handling requirements.</p></div>
       <div class="card"><strong>Explainable calculations</strong><p>Review illustrative workload assumptions and calculation steps. Python source, tests and documentation are open for inspection.</p></div>
       <div class="card"><strong>Built for learning</strong><p>Demonstrates Python input validation, functions, error handling and automated testing without storing customer information.</p></div>
