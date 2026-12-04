@@ -10,7 +10,7 @@ from pathlib import Path
 from .estimator import QuoteRequest, QuoteValidationError, estimate_quote, load_policy
 
 
-DEMO_POLICY = Path(__file__).resolve().parent.parent / "config" / "demo_policy.json"
+DEMO_POLICY = Path(__file__).resolve().with_name("demo_policy.json")
 
 
 def build_parser() -> argparse.ArgumentParser:
