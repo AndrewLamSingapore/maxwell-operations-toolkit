@@ -1,6 +1,6 @@
 # Maxwell Operations Toolkit
 
-[**Open the published learning-project page**](https://maxwell-operations-toolkit.vercel.app/) · [**Try the separate browser demonstration**](https://authority-engine-app.vercel.app/maxwell-excel) · [**Inspect the Python source**](https://github.com/AndrewLamSingapore/maxwell-operations-toolkit)
+[**Open the published learning-project page**](https://maxwell-operations-toolkit.vercel.app/) · [**Try the local workload lab**](https://maxwell-operations-toolkit.vercel.app/workload.html) · [**Try the separate browser demonstration**](https://authority-engine-app.vercel.app/maxwell-excel) · [**Inspect the Python source**](https://github.com/AndrewLamSingapore/maxwell-operations-toolkit)
 
 **Milestone 1: runnable Python container quotation estimator**
 
@@ -68,6 +68,10 @@ python -m maxwell_toolkit --operation stuff --size 20ft --cartons 200 --skus 5 -
 ```
 
 The demo configuration is in [`config/demo_policy.json`](config/demo_policy.json). **All amounts and throughput assumptions are invented for teaching. They are not Maxwell's actual rates or job performance.** For local experiments, make a separate `config/private_*.json` (ignored by Git) and pass it using `--policy PATH`. Never commit actual commercial rates or customer data.
+
+## Standalone browser workload lab
+
+Serve `public/` locally with `python -m http.server 8000 --directory public`, then open `http://localhost:8000/workload.html`. The bounded teaching calculation uses exact integer arithmetic, requires no account or AI credentials, and shows workload only, not rates or quotes. The Python/JavaScript parity test runs with Node.js available and checks 48 fixtures against the owning estimator. The browser does not require Node.js.
 
 ## Run tests
 
