@@ -1,0 +1,11 @@
+{
+  "cartons_per_worker_hour": "70",
+  "base_worker_hours": "0.75",
+  "per_additional_sku_factor": "0.01",
+  "special_handling_multiplier": "1.25",
+  "hourly_rate_sgd": "18.00",
+  "mobilisation_fee_sgd": "120.00",
+  "billing_increment_hours": "0.5",
+  "markup_percent": "20"
+}
+
