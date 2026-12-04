@@ -3,8 +3,9 @@
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
-from decimal import Decimal
+from decimal import Decimal, ROUND_DOWN, localcontext
 from pathlib import Path
 
 from maxwell_toolkit.estimator import (
@@ -154,6 +155,38 @@ class CLITests(unittest.TestCase):
         result = self.run_cli(input_text="stuff\n20ft\n200\n5\n3\nmaybe\n")
         self.assertEqual(result.returncode, 2)
         self.assertIn("must be answered", result.stderr)
+
+
+class BoundaryTests(unittest.TestCase):
+    def test_policy_rejects_duplicate_fields_invalid_utf8_and_size(self):
+        for raw in (b'{"hourly_rate_sgd":18,"hourly_rate_sgd":19}', b'\xff', b' ' * 16385, b'[' * 2000):
+            with self.subTest(length=len(raw)), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "policy.json"
+                path.write_bytes(raw)
+                with self.assertRaises(QuoteValidationError):
+                    load_policy(path)
+
+    def test_numeric_bounds(self):
+        for value in ("1e999999", "1e-999999", "1.2345678901234567890", "9" * 65):
+            with self.subTest(value=value):
+                values = dict(POLICY.__dict__, hourly_rate_sgd=value)
+                with self.assertRaises(QuoteValidationError):
+                    EstimatorPolicy.from_mapping(values)
+        with self.assertRaises(QuoteValidationError):
+            QuoteRequest("stuff", "20ft", "1" * 13, 1, 1)
+
+    def test_context_isolation(self):
+        request = QuoteRequest("stuff", "20ft", 200, 5, 3)
+        normal = estimate_quote(request, POLICY).as_dict()
+        with localcontext() as context:
+            context.prec = 3
+            context.rounding = ROUND_DOWN
+            self.assertEqual(estimate_quote(request, POLICY).as_dict(), normal)
+
+    def test_large_arithmetic_fails_with_validation_error(self):
+        policy = EstimatorPolicy.from_mapping(dict(POLICY.__dict__, cartons_per_worker_hour="1e-12", hourly_rate_sgd="1e12"))
+        with self.assertRaises(QuoteValidationError):
+            estimate_quote(QuoteRequest("stuff", "20ft", 999999999999, 1, 1), policy)
 
 
 if __name__ == "__main__":
