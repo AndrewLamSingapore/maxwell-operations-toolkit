@@ -8,12 +8,18 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_HALF_UP
+from decimal import Context, Decimal, DecimalException, InvalidOperation, ROUND_CEILING, ROUND_HALF_UP, localcontext
 from pathlib import Path
 from typing import Any, Mapping
 
 
 MONEY = Decimal("0.01")
+MAX_POLICY_BYTES = 16_384
+MAX_INPUT_DIGITS = 12
+MAX_DECIMAL_TEXT = 64
+# Technical prototype bounds, not commercial rate or job capacity limits.
+MAX_DECIMAL_DIGITS = 18
+MAX_DECIMAL_EXPONENT = 12
 SUPPORTED_OPERATIONS = frozenset({"stuff", "unstuff"})
 SUPPORTED_SIZES = frozenset({"20ft", "40ft"})
 
@@ -26,11 +32,16 @@ def _decimal(value: object, field: str) -> Decimal:
     if isinstance(value, bool):
         raise QuoteValidationError(f"{field} must be a finite number.")
     try:
-        result = Decimal(str(value))
+        text = str(value)
+        if len(text) > MAX_DECIMAL_TEXT:
+            raise ValueError("Numeric input too long")
+        result = Decimal(text)
     except (InvalidOperation, ValueError, TypeError) as exc:
         raise QuoteValidationError(f"{field} must be a finite number.") from exc
     if not result.is_finite():
         raise QuoteValidationError(f"{field} must be a finite number.")
+    if len(result.as_tuple().digits) > MAX_DECIMAL_DIGITS or abs(result.as_tuple().exponent) > MAX_DECIMAL_EXPONENT or abs(result.adjusted()) > MAX_DECIMAL_EXPONENT:
+        raise QuoteValidationError(f"{field} exceeds prototype numeric precision or magnitude limits.")
     return result
 
 
@@ -39,7 +50,7 @@ def _positive_int(value: object, field: str) -> int:
         raise QuoteValidationError(f"{field} must be a positive whole number.")
     try:
         text = str(value).strip()
-        if not text or not text.isascii() or not text.isdecimal():
+        if not text or len(text) > MAX_INPUT_DIGITS or not text.isascii() or not text.isdecimal():
             raise ValueError
         result = int(text)
     except (ValueError, TypeError) as exc:
@@ -84,6 +95,8 @@ class EstimatorPolicy:
 
     @classmethod
     def from_mapping(cls, values: Mapping[str, Any]) -> EstimatorPolicy:
+        if not isinstance(values, Mapping) or not all(isinstance(key, str) for key in values):
+            raise QuoteValidationError("Policy must be a mapping with string field names.")
         field_names = tuple(cls.__dataclass_fields__)
         missing = sorted(set(field_names) - set(values))
         extra = sorted(set(values) - set(field_names))
@@ -106,11 +119,25 @@ class EstimatorPolicy:
             raise QuoteValidationError("special_handling_multiplier must be at least 1.")
 
 
+def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise QuoteValidationError(f"Duplicate policy field: {key}.")
+        result[key] = value
+    return result
+
+
 def load_policy(path: Path) -> EstimatorPolicy:
     try:
-        with path.open("r", encoding="utf-8") as file:
-            data = json.load(file)
-    except (OSError, json.JSONDecodeError) as exc:
+        with path.open("rb") as file:
+            raw = file.read(MAX_POLICY_BYTES + 1)
+        if len(raw) > MAX_POLICY_BYTES:
+            raise QuoteValidationError("Policy file exceeds prototype size limit.")
+        data = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object, parse_float=Decimal)
+    except QuoteValidationError:
+        raise
+    except (OSError, UnicodeError, ValueError, RecursionError, DecimalException) as exc:
         raise QuoteValidationError(f"Cannot read policy file: {path} ({exc}).") from exc
     if not isinstance(data, dict):
         raise QuoteValidationError("Policy file must contain a JSON object.")
@@ -163,6 +190,15 @@ def estimate_quote(request: QuoteRequest, policy: EstimatorPolicy) -> QuoteEstim
     The container size and operation are captured for job scoping, not used as
     untested hidden price multipliers. The operator chooses actual quantities.
     """
+    # Do not inherit ambient precision, rounding or trap settings from callers.
+    try:
+        with localcontext(Context(prec=28, rounding=ROUND_HALF_UP)):
+            return _estimate(request, policy)
+    except DecimalException as exc:
+        raise QuoteValidationError("Estimate exceeds supported arithmetic precision; review inputs.") from exc
+
+
+def _estimate(request: QuoteRequest, policy: EstimatorPolicy) -> QuoteEstimate:
     sku_factor = Decimal("1") + Decimal(request.skus - 1) * policy.per_additional_sku_factor
     handling_factor = policy.special_handling_multiplier if request.special_handling else Decimal("1")
     worker_hours = (
