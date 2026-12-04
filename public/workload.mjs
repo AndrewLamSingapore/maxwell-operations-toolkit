@@ -17,14 +17,41 @@ export function workload(cartons, skus, crew, special = false) {
   const halves = v => fixed(v * 5n, 10n, 1);
   return { workerHours: fixed(milli, 1000n, 3), plannedHours: halves(halfHours), billableHours: halves(halfHours * n) };
 }
+export function compareCrews(cartons, skus, maximum, targetHours, special = false) {
+  if (!/^[0-9]{1,2}$/.test(String(maximum)) || Number(maximum) < 1 || Number(maximum) > 64) throw new RangeError('Maximum crew must be 1–64.');
+  if (!/^[0-9]{1,3}(?:\.[05])?$/.test(String(targetHours)) || Number(targetHours) < 0.5 || Number(targetHours) > 168) throw new RangeError('Target must be 0.5–168 hours in half-hour steps.');
+  const rows = [];
+  for (let crew = 1; crew <= Number(maximum); crew++) {
+    const result = workload(cartons, skus, crew, special);
+    rows.push({crew, plannedHours: result.plannedHours, billableHours: result.billableHours, meetsTarget: Number(result.plannedHours) <= Number(targetHours)});
+  }
+  const best = rows.filter(row => row.meetsTarget).sort((a,b) => Number(a.billableHours)-Number(b.billableHours) || a.crew-b.crew)[0];
+  return {rows, recommendedCrew: best?.crew ?? null};
+}
+
 if (typeof document !== 'undefined') {
   const form = document.querySelector('#workload-form');
   const result = document.querySelector('#workload-result');
+  const comparison = document.querySelector('#crew-comparison');
+  const tbody = document.querySelector('#crew-rows');
   function render() {
+    tbody.replaceChildren();
+    comparison.textContent = '';
     try {
       const v = workload(form.elements.cartons.value, form.elements.skus.value, form.elements.crew.value, form.elements.special.checked);
       result.textContent = 'Estimated worker-hours: ' + v.workerHours + ' | Planned hours per worker: ' + v.plannedHours + ' | Rounded total worker-hours: ' + v.billableHours;
-    } catch (error) { result.textContent = error.message; }
+      const plan = compareCrews(form.elements.cartons.value, form.elements.skus.value, form.elements.maximum.value, form.elements.target.value, form.elements.special.checked);
+      comparison.textContent = plan.recommendedCrew === null
+        ? 'No tested crew meets the illustrative time target.'
+        : 'Lowest rounded labour hours among options meeting the target: ' + plan.recommendedCrew + ' crew member(s). Ties favor the smaller crew.';
+      for (const row of plan.rows) {
+        const tr = document.createElement('tr');
+        for (const value of [row.crew, row.plannedHours, row.billableHours, row.meetsTarget ? 'Meets target' : 'Exceeds target']) {
+          const cell = document.createElement('td'); cell.textContent = value; tr.append(cell);
+        }
+        tbody.append(tr);
+      }
+    } catch (error) { result.textContent = error.message; comparison.textContent = 'Comparison unavailable. Review the inputs.'; }
   }
   form.addEventListener('input', render);
   form.addEventListener('submit', event => { event.preventDefault(); render(); });
