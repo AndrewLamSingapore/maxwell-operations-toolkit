@@ -63,6 +63,11 @@ class RequestTests(unittest.TestCase):
 
 
 class PolicyTests(unittest.TestCase):
+    def test_packaged_policy_matches_reviewed_demo_policy(self):
+        from maxwell_toolkit.cli import DEMO_POLICY
+        self.assertEqual(DEMO_POLICY.read_bytes(), (ROOT / "config" / "demo_policy.json").read_bytes())
+        self.assertEqual(load_policy(DEMO_POLICY), POLICY)
+
     def test_load_demo(self):
         self.assertEqual(POLICY.hourly_rate_sgd, Decimal("18.00"))
 
