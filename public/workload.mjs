@@ -29,7 +29,28 @@ export function compareCrews(cartons, skus, maximum, targetHours, special = fals
   return {rows, recommendedCrew: best?.crew ?? null};
 }
 
+const ZH_ERRORS = new Map([
+  ['Cartons must be a whole number from 1 to 1,000,000.', '货物箱数必须为 1 至 1,000,000 的整数。'],
+  ['SKUs must be a whole number from 1 to 1,000,000.', 'SKU 种类数必须为 1 至 1,000,000 的整数。'],
+  ['Crew must be a whole number from 1 to 1,000,000.', '作业人数必须为 1 至 1,000,000 的整数。'],
+  ['SKU count cannot exceed carton count.', 'SKU 种类数不得超过货物箱数。'],
+  ['Handling must be standard or special.', '请选择普通或特殊搬运。'],
+  ['Maximum crew must be 1–64.', '比较人数上限必须为 1 至 64 的整数。'],
+  ['Target must be 0.5–168 hours in half-hour steps.', '目标时长必须为 0.5 至 168 小时，以半小时为单位。']
+]);
+export function workloadCopy(lang = 'en') {
+  const zh = lang === 'zh-CN';
+  return {
+    result: v => zh ? '预计总工时：' + v.workerHours + ' | 每人计划工时：' + v.plannedHours + ' | 取整后总工时：' + v.billableHours : 'Estimated worker-hours: ' + v.workerHours + ' | Planned hours per worker: ' + v.plannedHours + ' | Rounded total worker-hours: ' + v.billableHours,
+    comparison: crew => crew === null ? (zh ? '所比较的人员配置均无法满足示例目标时长。' : 'No tested crew meets the illustrative time target.') : (zh ? '满足目标时长且取整后总工时最少的方案：' + crew + ' 人。总工时相同时优先选择人数较少的方案。' : 'Lowest rounded labour hours among options meeting the target: ' + crew + ' crew member(s). Ties favor the smaller crew.'),
+    status: meets => zh ? (meets ? '满足目标' : '超过目标时长') : (meets ? 'Meets target' : 'Exceeds target'),
+    error: e => zh ? (ZH_ERRORS.get(e.message) || '无法计算，请检查输入。') : e.message,
+    unavailable: zh ? '暂时无法比较，请检查输入。' : 'Comparison unavailable. Review the inputs.'
+  };
+}
+
 if (typeof document !== 'undefined') {
+  const copy = workloadCopy(document.documentElement.lang);
   const form = document.querySelector('#workload-form');
   const result = document.querySelector('#workload-result');
   const comparison = document.querySelector('#crew-comparison');
@@ -39,19 +60,17 @@ if (typeof document !== 'undefined') {
     comparison.textContent = '';
     try {
       const v = workload(form.elements.cartons.value, form.elements.skus.value, form.elements.crew.value, form.elements.special.checked);
-      result.textContent = 'Estimated worker-hours: ' + v.workerHours + ' | Planned hours per worker: ' + v.plannedHours + ' | Rounded total worker-hours: ' + v.billableHours;
+      result.textContent = copy.result(v);
       const plan = compareCrews(form.elements.cartons.value, form.elements.skus.value, form.elements.maximum.value, form.elements.target.value, form.elements.special.checked);
-      comparison.textContent = plan.recommendedCrew === null
-        ? 'No tested crew meets the illustrative time target.'
-        : 'Lowest rounded labour hours among options meeting the target: ' + plan.recommendedCrew + ' crew member(s). Ties favor the smaller crew.';
+      comparison.textContent = copy.comparison(plan.recommendedCrew);
       for (const row of plan.rows) {
         const tr = document.createElement('tr');
-        for (const value of [row.crew, row.plannedHours, row.billableHours, row.meetsTarget ? 'Meets target' : 'Exceeds target']) {
+        for (const value of [row.crew, row.plannedHours, row.billableHours, copy.status(row.meetsTarget)]) {
           const cell = document.createElement('td'); cell.textContent = value; tr.append(cell);
         }
         tbody.append(tr);
       }
-    } catch (error) { result.textContent = error.message; comparison.textContent = 'Comparison unavailable. Review the inputs.'; }
+    } catch (error) { result.textContent = copy.error(error); comparison.textContent = copy.unavailable; }
   }
   form.addEventListener('input', render);
   form.addEventListener('submit', event => { event.preventDefault(); render(); });

@@ -46,3 +46,26 @@ console.log(JSON.stringify(cases.map(c=>compareCrews(...c))));
                 self.assertEqual(len(observed["rows"]), len(expected["rows"]))
                 for a, e in zip(observed["rows"], expected["rows"]):
                     self.assertEqual((a["crew"], Decimal(a["plannedHours"]), Decimal(a["billableHours"]), a["meetsTarget"]), (e["crew"], Decimal(e["plannedHours"]), Decimal(e["billableHours"]), e["meetsTarget"]))
+
+
+    def test_chinese_interface_copy_and_shared_calculation(self):
+        script = """import {workload,compareCrews,workloadCopy} from './public/workload.mjs';
+const en=workloadCopy('en'),zh=workloadCopy('zh-CN'),v=workload(800,20,4);
+let message;
+try {workload(1,2,4)} catch(e) {message=zh.error(e)}
+console.log(JSON.stringify({en:en.result(v),zh:zh.result(v),error:message,
+status:zh.status(true),none:zh.comparison(null),recommended:zh.comparison(compareCrews(800,20,8,4).recommendedCrew)}));
+"""
+        row=json.loads(subprocess.run(["node","--input-type=module","-e",script],cwd=ROOT,capture_output=True,text=True,check=True,timeout=20).stdout)
+        self.assertIn("14.350",row["en"])
+        self.assertIn("14.350",row["zh"])
+        self.assertIn("预计总工时",row["zh"])
+        self.assertIn("不得超过",row["error"])
+        self.assertEqual(row["status"],"满足目标")
+        self.assertIn("均无法满足",row["none"])
+        self.assertIn("方案",row["recommended"])
+        page=(ROOT/"public"/"workload-zh.html").read_text(encoding="utf-8")
+        self.assertIn('lang="zh-CN"',page)
+        self.assertIn('src="./workload.mjs"',page)
+        self.assertIn('href="./workload.html"',page)
+        self.assertIn('aria-live="polite"',page)

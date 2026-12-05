@@ -69,6 +69,10 @@ python -m maxwell_toolkit --operation stuff --size 20ft --cartons 200 --skus 5 -
 
 The demo configuration is in [`config/demo_policy.json`](config/demo_policy.json). **All amounts and throughput assumptions are invented for teaching. They are not Maxwell's actual rates or job performance.** For local experiments, make a separate `config/private_*.json` (ignored by Git) and pass it using `--policy PATH`. Never commit actual commercial rates or customer data.
 
+## 中文作业量实验室 · Chinese workload lab
+
+中文界面与英文界面共用同一套确定性计算逻辑，并与 Python 教学估算器进行数值一致性测试。无需账号、云端人工智能或客户数据；不用于商业报价。候选页面 `public/workload-zh.html`，生产发布与真实设备无障碍验收另行确认。
+
 ## Standalone browser workload lab
 
 Serve `public/` locally with `python -m http.server 8000 --directory public`, then open `http://localhost:8000/workload.html`. The bounded teaching calculation uses exact integer arithmetic, requires no account or AI credentials, and shows workload only, not rates or quotes. The Python/JavaScript parity test runs with Node.js available and checks 48 fixtures against the owning estimator. The browser does not require Node.js.
