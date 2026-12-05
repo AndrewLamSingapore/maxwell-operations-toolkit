@@ -130,3 +130,16 @@ Practical Python learning from container workload and operational decisions; ill
 
 Sky Tablet's Project Genesis and Authority Engine's updated cinematic journey have been merged in source; deployment and independent acceptance remain separate. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
 <!-- /portfolio-cinematic-alignment-20261202 -->
+
+## Independent portable Python application / 独立 Python 应用
+
+From this reviewed candidate, create an explicitly allowlisted, reproducible ZIP application:
+
+```sh
+python scripts/build_portable.py --output release/maxwell.pyz
+python -I -S release/maxwell.pyz --operation unstuff --size 40ft --cartons 800 --skus 20 --crew 4 --json
+```
+
+Copy the `.pyz` file and separately trusted SHA-256 receipt to another machine with Python 3.10+. No pip, setuptools, Node.js, model, account or internet is required to execute the estimator. The optional editable install still exists. The portable regression compares the source and archived execution with site-packages excluded, verifies reproducible contents and invalid input rejection. This is not a test of every physical device or its network isolation. Only the teaching policy is bundled; private policy and commercial records are excluded. Browser interfaces remain separate.
+
+中文说明：无需安装第三方 Python 包。使用 Python 3.10 或更新版本执行 `.pyz` 文件即可运行教学估算器。仅包含虚构教学参数，不用于商业报价。
