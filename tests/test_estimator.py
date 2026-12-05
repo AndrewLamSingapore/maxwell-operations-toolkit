@@ -63,6 +63,11 @@ class RequestTests(unittest.TestCase):
 
 
 class PolicyTests(unittest.TestCase):
+    def test_packaged_policy_matches_reviewed_demo_policy(self):
+        from maxwell_toolkit.cli import DEMO_POLICY
+        self.assertEqual(DEMO_POLICY.read_bytes(), (ROOT / "config" / "demo_policy.json").read_bytes())
+        self.assertEqual(load_policy(DEMO_POLICY), POLICY)
+
     def test_load_demo(self):
         self.assertEqual(POLICY.hourly_rate_sgd, Decimal("18.00"))
 
@@ -191,3 +196,18 @@ class BoundaryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CrewComparisonTests(unittest.TestCase):
+    def test_allocation_uses_existing_estimator_and_explains_no_match(self):
+        from maxwell_toolkit.estimator import compare_crews
+        request = QuoteRequest("stuff", "20ft", 800, 20, 4)
+        plan = compare_crews(request, POLICY, 8, "4")
+        self.assertEqual(len(plan["rows"]), 8)
+        eligible = [row for row in plan["rows"] if row["meetsTarget"]]
+        self.assertTrue(eligible)
+        self.assertEqual(plan["recommendedCrew"], min(eligible, key=lambda row: (Decimal(row["billableHours"]), row["crew"]))["crew"])
+        self.assertIsNone(compare_crews(request, POLICY, 1, "0.5")["recommendedCrew"])
+        for maximum, target in [(0, 4), (65, 4), (4, 0), (4, "4.25"), (4, 169)]:
+            with self.subTest(maximum=maximum, target=target), self.assertRaises(QuoteValidationError):
+                compare_crews(request, POLICY, maximum, target)

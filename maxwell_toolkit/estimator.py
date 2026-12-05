@@ -7,7 +7,7 @@ commercial rate card and no customer or shipment data is stored.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Context, Decimal, DecimalException, InvalidOperation, ROUND_CEILING, ROUND_HALF_UP, localcontext
 from pathlib import Path
 from typing import Any, Mapping
@@ -221,3 +221,23 @@ def _estimate(request: QuoteRequest, policy: EstimatorPolicy) -> QuoteEstimate:
         estimated_total_sgd=_money(labour_cost + mobilisation + markup),
     )
 
+
+
+def compare_crews(request: QuoteRequest, policy: EstimatorPolicy, max_crew: int, target_hours: object) -> dict[str, object]:
+    """Enumerate a bounded teaching scenario; never assert site feasibility."""
+    maximum = _positive_int(max_crew, "Maximum crew")
+    target = _decimal(target_hours, "Target hours")
+    if maximum > 64 or not Decimal("0.5") <= target <= Decimal("168") or target % Decimal("0.5"):
+        raise QuoteValidationError("Use 1–64 crew members and a target of 0.5–168 hours in half-hour steps.")
+    rows = []
+    for crew in range(1, maximum + 1):
+        estimate = estimate_quote(replace(request, crew_size=crew), policy)
+        rows.append({
+            "crew": crew,
+            "plannedHours": str(estimate.planned_hours_per_worker),
+            "billableHours": str(estimate.billable_worker_hours),
+            "meetsTarget": estimate.planned_hours_per_worker <= target,
+        })
+    eligible = [row for row in rows if row["meetsTarget"]]
+    best = min(eligible, key=lambda row: (Decimal(row["billableHours"]), row["crew"]), default=None)
+    return {"rows": rows, "recommendedCrew": best["crew"] if best else None}

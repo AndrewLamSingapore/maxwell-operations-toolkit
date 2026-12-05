@@ -69,6 +69,10 @@ python -m maxwell_toolkit --operation stuff --size 20ft --cartons 200 --skus 5 -
 
 The demo configuration is in [`config/demo_policy.json`](config/demo_policy.json). **All amounts and throughput assumptions are invented for teaching. They are not Maxwell's actual rates or job performance.** For local experiments, make a separate `config/private_*.json` (ignored by Git) and pass it using `--policy PATH`. Never commit actual commercial rates or customer data.
 
+## 中文作业量实验室 · Chinese workload lab
+
+中文界面与英文界面共用同一套确定性计算逻辑，并与 Python 教学估算器进行数值一致性测试。无需账号、云端人工智能或客户数据；不用于商业报价。候选页面 `public/workload-zh.html`，生产发布与真实设备无障碍验收另行确认。
+
 ## Standalone browser workload lab
 
 Serve `public/` locally with `python -m http.server 8000 --directory public`, then open `http://localhost:8000/workload.html`. The bounded teaching calculation uses exact integer arithmetic, requires no account or AI credentials, and shows workload only, not rates or quotes. The Python/JavaScript parity test runs with Node.js available and checks 48 fixtures against the owning estimator. The browser does not require Node.js.
@@ -126,3 +130,16 @@ Practical Python learning from container workload and operational decisions; ill
 
 Sky Tablet's Project Genesis and Authority Engine's updated cinematic journey have been merged in source; deployment and independent acceptance remain separate. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
 <!-- /portfolio-cinematic-alignment-20261202 -->
+
+## Independent portable Python application / 独立 Python 应用
+
+From this reviewed candidate, create an explicitly allowlisted, reproducible ZIP application:
+
+```sh
+python scripts/build_portable.py --output release/maxwell.pyz
+python -I -S release/maxwell.pyz --operation unstuff --size 40ft --cartons 800 --skus 20 --crew 4 --json
+```
+
+Copy the `.pyz` file and separately trusted SHA-256 receipt to another machine with Python 3.10+. No pip, setuptools, Node.js, model, account or internet is required to execute the estimator. The optional editable install still exists. The portable regression compares the source and archived execution with site-packages excluded, verifies reproducible contents and invalid input rejection. This is not a test of every physical device or its network isolation. Only the teaching policy is bundled; private policy and commercial records are excluded. Browser interfaces remain separate.
+
+中文说明：无需安装第三方 Python 包。使用 Python 3.10 或更新版本执行 `.pyz` 文件即可运行教学估算器。仅包含虚构教学参数，不用于商业报价。

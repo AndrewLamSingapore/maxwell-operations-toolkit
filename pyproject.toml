@@ -15,3 +15,5 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 include = ["maxwell_toolkit*"]
 
+[tool.setuptools.package-data]
+maxwell_toolkit = ["demo_policy.json"]
