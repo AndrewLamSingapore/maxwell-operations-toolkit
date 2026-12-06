@@ -1,5 +1,7 @@
 # Maxwell Operations Toolkit
 
+> 简体中文：[README.zh-CN.md](README.zh-CN.md)
+
 [**Open the published learning-project page**](https://maxwell-operations-toolkit.vercel.app/) · [**Try the local workload lab**](https://maxwell-operations-toolkit.vercel.app/workload.html) · [**Try the separate browser demonstration**](https://authority-engine-app.vercel.app/maxwell-excel) · [**Inspect the Python source**](https://github.com/AndrewLamSingapore/maxwell-operations-toolkit)
 
 **Milestone 1: runnable Python container quotation estimator**
