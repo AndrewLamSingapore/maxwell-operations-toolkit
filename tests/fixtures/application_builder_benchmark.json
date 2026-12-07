@@ -1,0 +1,535 @@
+{
+  "version": "1.0.0",
+  "reference_revision": "0f9a8981fd8f774351214283a9f63de514aad794",
+  "mode": "synthetic_fixture",
+  "workload": [
+    {
+      "id": "W01",
+      "input": [
+        1,
+        1,
+        1,
+        false
+      ],
+      "expected": {
+        "valid": true,
+        "workerHours": "0.764",
+        "plannedHours": "1.0",
+        "billableHours": "1.0"
+      }
+    },
+    {
+      "id": "W02",
+      "input": [
+        70,
+        1,
+        1,
+        false
+      ],
+      "expected": {
+        "valid": true,
+        "workerHours": "1.750",
+        "plannedHours": "2.0",
+        "billableHours": "2.0"
+      }
+    },
+    {
+      "id": "W03",
+      "input": [
+        200,
+        5,
+        3,
+        false
+      ],
+      "expected": {
+        "valid": true,
+        "workerHours": "3.721",
+        "plannedHours": "1.5",
+        "billableHours": "4.5"
+      }
+    },
+    {
+      "id": "W04",
+      "input": [
+        800,
+        20,
+        4,
+        false
+      ],
+      "expected": {
+        "valid": true,
+        "workerHours": "14.350",
+        "plannedHours": "4.0",
+        "billableHours": "16.0"
+      }
+    },
+    {
+      "id": "W05",
+      "input": [
+        800,
+        20,
+        4,
+        true
+      ],
+      "expected": {
+        "valid": true,
+        "workerHours": "17.750",
+        "plannedHours": "4.5",
+        "billableHours": "18.0"
+      }
+    },
+    {
+      "id": "W06",
+      "input": [
+        1300,
+        35,
+        8,
+        true
+      ],
+      "expected": {
+        "valid": true,
+        "workerHours": "31.857",
+        "plannedHours": "4.0",
+        "billableHours": "32.0"
+      }
+    },
+    {
+      "id": "W07",
+      "input": [
+        1000000,
+        1000000,
+        20,
+        true
+      ],
+      "expected": {
+        "valid": true,
+        "workerHours": "178589107.893",
+        "plannedHours": "8929455.5",
+        "billableHours": "178589110.0"
+      }
+    },
+    {
+      "id": "W08",
+      "input": [
+        70,
+        1,
+        3,
+        false
+      ],
+      "expected": {
+        "valid": true,
+        "workerHours": "1.750",
+        "plannedHours": "1.0",
+        "billableHours": "3.0"
+      }
+    },
+    {
+      "id": "W09",
+      "input": [
+        105,
+        1,
+        1,
+        false
+      ],
+      "expected": {
+        "valid": true,
+        "workerHours": "2.250",
+        "plannedHours": "2.5",
+        "billableHours": "2.5"
+      }
+    },
+    {
+      "id": "W10",
+      "input": [
+        100,
+        100,
+        8,
+        true
+      ],
+      "expected": {
+        "valid": true,
+        "workerHours": "4.304",
+        "plannedHours": "1.0",
+        "billableHours": "8.0"
+      }
+    },
+    {
+      "id": "W11",
+      "input": [
+        0,
+        1,
+        4,
+        false
+      ],
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "W12",
+      "input": [
+        20,
+        21,
+        4,
+        false
+      ],
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "W13",
+      "input": [
+        800,
+        20,
+        0,
+        false
+      ],
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "W14",
+      "input": [
+        2.5,
+        1,
+        4,
+        false
+      ],
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "W15",
+      "input": [
+        1000001,
+        1,
+        4,
+        false
+      ],
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "W16",
+      "input": [
+        800,
+        20,
+        4,
+        "yes"
+      ],
+      "expected": {
+        "valid": false
+      }
+    }
+  ],
+  "crew_comparison": [
+    {
+      "id": "C01",
+      "input": [
+        800,
+        20,
+        8,
+        "4",
+        false
+      ],
+      "expected": {
+        "valid": true,
+        "rows": [
+          {
+            "crew": 1,
+            "plannedHours": "14.5",
+            "billableHours": "14.5",
+            "meetsTarget": false
+          },
+          {
+            "crew": 2,
+            "plannedHours": "7.5",
+            "billableHours": "15.0",
+            "meetsTarget": false
+          },
+          {
+            "crew": 3,
+            "plannedHours": "5.0",
+            "billableHours": "15.0",
+            "meetsTarget": false
+          },
+          {
+            "crew": 4,
+            "plannedHours": "4.0",
+            "billableHours": "16.0",
+            "meetsTarget": true
+          },
+          {
+            "crew": 5,
+            "plannedHours": "3.0",
+            "billableHours": "15.0",
+            "meetsTarget": true
+          },
+          {
+            "crew": 6,
+            "plannedHours": "2.5",
+            "billableHours": "15.0",
+            "meetsTarget": true
+          },
+          {
+            "crew": 7,
+            "plannedHours": "2.5",
+            "billableHours": "17.5",
+            "meetsTarget": true
+          },
+          {
+            "crew": 8,
+            "plannedHours": "2.0",
+            "billableHours": "16.0",
+            "meetsTarget": true
+          }
+        ],
+        "recommendedCrew": 5
+      }
+    },
+    {
+      "id": "C02",
+      "input": [
+        800,
+        20,
+        8,
+        "4",
+        true
+      ],
+      "expected": {
+        "valid": true,
+        "rows": [
+          {
+            "crew": 1,
+            "plannedHours": "18.0",
+            "billableHours": "18.0",
+            "meetsTarget": false
+          },
+          {
+            "crew": 2,
+            "plannedHours": "9.0",
+            "billableHours": "18.0",
+            "meetsTarget": false
+          },
+          {
+            "crew": 3,
+            "plannedHours": "6.0",
+            "billableHours": "18.0",
+            "meetsTarget": false
+          },
+          {
+            "crew": 4,
+            "plannedHours": "4.5",
+            "billableHours": "18.0",
+            "meetsTarget": false
+          },
+          {
+            "crew": 5,
+            "plannedHours": "4.0",
+            "billableHours": "20.0",
+            "meetsTarget": true
+          },
+          {
+            "crew": 6,
+            "plannedHours": "3.0",
+            "billableHours": "18.0",
+            "meetsTarget": true
+          },
+          {
+            "crew": 7,
+            "plannedHours": "3.0",
+            "billableHours": "21.0",
+            "meetsTarget": true
+          },
+          {
+            "crew": 8,
+            "plannedHours": "2.5",
+            "billableHours": "20.0",
+            "meetsTarget": true
+          }
+        ],
+        "recommendedCrew": 6
+      }
+    },
+    {
+      "id": "C03",
+      "input": [
+        800,
+        20,
+        1,
+        "0.5",
+        false
+      ],
+      "expected": {
+        "valid": true,
+        "rows": [
+          {
+            "crew": 1,
+            "plannedHours": "14.5",
+            "billableHours": "14.5",
+            "meetsTarget": false
+          }
+        ],
+        "recommendedCrew": null
+      }
+    },
+    {
+      "id": "C04",
+      "input": [
+        1,
+        1,
+        8,
+        "4",
+        false
+      ],
+      "expected": {
+        "valid": true,
+        "rows": [
+          {
+            "crew": 1,
+            "plannedHours": "1.0",
+            "billableHours": "1.0",
+            "meetsTarget": true
+          },
+          {
+            "crew": 2,
+            "plannedHours": "0.5",
+            "billableHours": "1.0",
+            "meetsTarget": true
+          },
+          {
+            "crew": 3,
+            "plannedHours": "0.5",
+            "billableHours": "1.5",
+            "meetsTarget": true
+          },
+          {
+            "crew": 4,
+            "plannedHours": "0.5",
+            "billableHours": "2.0",
+            "meetsTarget": true
+          },
+          {
+            "crew": 5,
+            "plannedHours": "0.5",
+            "billableHours": "2.5",
+            "meetsTarget": true
+          },
+          {
+            "crew": 6,
+            "plannedHours": "0.5",
+            "billableHours": "3.0",
+            "meetsTarget": true
+          },
+          {
+            "crew": 7,
+            "plannedHours": "0.5",
+            "billableHours": "3.5",
+            "meetsTarget": true
+          },
+          {
+            "crew": 8,
+            "plannedHours": "0.5",
+            "billableHours": "4.0",
+            "meetsTarget": true
+          }
+        ],
+        "recommendedCrew": 1
+      }
+    },
+    {
+      "id": "C05",
+      "input": [
+        1300,
+        35,
+        8,
+        "6",
+        true
+      ],
+      "expected": {
+        "valid": true,
+        "rows": [
+          {
+            "crew": 1,
+            "plannedHours": "32.0",
+            "billableHours": "32.0",
+            "meetsTarget": false
+          },
+          {
+            "crew": 2,
+            "plannedHours": "16.0",
+            "billableHours": "32.0",
+            "meetsTarget": false
+          },
+          {
+            "crew": 3,
+            "plannedHours": "11.0",
+            "billableHours": "33.0",
+            "meetsTarget": false
+          },
+          {
+            "crew": 4,
+            "plannedHours": "8.0",
+            "billableHours": "32.0",
+            "meetsTarget": false
+          },
+          {
+            "crew": 5,
+            "plannedHours": "6.5",
+            "billableHours": "32.5",
+            "meetsTarget": false
+          },
+          {
+            "crew": 6,
+            "plannedHours": "5.5",
+            "billableHours": "33.0",
+            "meetsTarget": true
+          },
+          {
+            "crew": 7,
+            "plannedHours": "5.0",
+            "billableHours": "35.0",
+            "meetsTarget": true
+          },
+          {
+            "crew": 8,
+            "plannedHours": "4.0",
+            "billableHours": "32.0",
+            "meetsTarget": true
+          }
+        ],
+        "recommendedCrew": 8
+      }
+    },
+    {
+      "id": "C06",
+      "input": [
+        100,
+        10,
+        0,
+        "4",
+        false
+      ],
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "C07",
+      "input": [
+        800,
+        20,
+        8,
+        "4.25",
+        false
+      ],
+      "expected": {
+        "valid": false
+      }
+    }
+  ]
+}
