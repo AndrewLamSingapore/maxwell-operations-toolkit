@@ -9,3 +9,8 @@ Outcome simulation is revealed only after allocation. Separate random productivi
 Use `python -m unittest discover -s tests -v`; capture MAXWELL_SYNTHETIC_SCREEN. If any candidate improves only by rejecting work, retain the baseline until a reviewed trade-off can be established. Synthetic assumptions are not empirical distributions. Permissioned anonymised historical job records and independent operational review remain necessary for commercial use.
 
 中文：仅使用虚构集装箱作业数据，对比固定班组、名义优化和保守优化；不提供正式报价、不指派真实员工、不声称真实节省。
+
+## First observed result and frozen follow-up
+CI 47725462717: Python 3.10 and 3.12 both passed 33 tests, identical metrics. Across 480 fictional jobs fixed/nominal/guarded on-time counts 395/325/410, late 85/155/54, unassigned 0/0/16. On 464 common jobs worker-hours 7628/7275.5/7448.5. Guarded coverage is incomplete; nominal loses deadline performance. Neither is approved for live operation.
+
+Fresh seeds 20261219–20261222 (480 new jobs). Compare guarded with a simulated fixed-four fallback on its abstentions. This only tests the impact of a fallback; real abstention requires human review and no forced allocation. Require zero unassigned, no worse all-job on-time count, and no higher simulated paid worker-hours than fixed on every seed. If any seed fails, retain fixed as synthetic comparator. No fitting or repeated tuning to observed seeds. No physical feasibility or real financial claim.

@@ -9,6 +9,7 @@ from .estimator import EstimatorPolicy, QuoteRequest, compare_crews, estimate_qu
 
 REVISION = "genesis-maxwell-synthetic-crew-v1"
 EVALUATION_SEEDS = (20261215, 20261216, 20261217, 20261218)
+FOLLOWUP_SEEDS = (20261219, 20261220, 20261221, 20261222)
 FAMILIES = ("ordinary", "slow_handling", "site_wait", "crew_congestion")
 D = Decimal
 
@@ -29,7 +30,7 @@ def _guarded(request: QuoteRequest, policy: EstimatorPolicy, deadline: Decimal) 
     return min(candidates)[1] if candidates else None
 
 
-def run_synthetic_benchmark(policy: EstimatorPolicy, seed: int, jobs: int = 120) -> dict:
+def run_synthetic_benchmark(policy: EstimatorPolicy, seed: int, jobs: int = 120, *, include_fallback: bool = False) -> dict:
     """Same fictional jobs and latent conditions for all strategies; no optimization on labels."""
     if type(seed) is not int or not 0 <= seed <= 2**32 - 1:
         raise ValueError("Invalid seed")
@@ -37,7 +38,7 @@ def run_synthetic_benchmark(policy: EstimatorPolicy, seed: int, jobs: int = 120)
         raise ValueError("Invalid job count")
     with localcontext(Context(prec=28)):
         random = Random(seed)
-        names = ("fixed_four", "nominal", "guarded")
+        names = ("fixed_four", "nominal", "guarded", "guarded_fallback") if include_fallback else ("fixed_four", "nominal", "guarded")
         rows = []
         for index in range(jobs):
             family = FAMILIES[index % len(FAMILIES)]
@@ -54,6 +55,9 @@ def run_synthetic_benchmark(policy: EstimatorPolicy, seed: int, jobs: int = 120)
                 "nominal": min(eligible, key=lambda r: (D(r["billableHours"]), r["crew"]))["crew"] if eligible else None,
                 "guarded": _guarded(request, policy, deadline),
             }
+            if include_fallback:
+                # A simulated review fallback, not an assertion that a real job is feasible.
+                selected['guarded_fallback'] = selected['guarded'] if selected['guarded'] is not None else 4
             # Outcomes become available only AFTER crew selection. All parameters invented.
             multiplier = D(random.randint(90, 115)) / 100
             wait = D(random.randint(0, 2)) / 4
