@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b38">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="Maxwell Operations Toolkit is an educational Python prototype associated with Maxwell Excel Service Pte. Ltd., a Singapore 20ft and 40ft container stuffing and unstuffing provider. Demo estimates are not commercial quotations.">
   <title>Maxwell Operations Toolkit | Learning Project</title>
   <style>
@@ -42,7 +42,23 @@
     .impact-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#102b38 0%,#102b38e8 58%,#102b3866 100%),repeating-linear-gradient(90deg,#234e5c 0 12px,#193b49 12px 20px)}
     .impact-hero .eyebrow{color:#8de5d8}.impact-hero h1{font-size:clamp(38px,6.6vw,76px);max-width:14ch}.impact-hero .intro,.impact-note{color:#e4edee}.impact-hero .actions{margin-bottom:15px}.impact-hero .primary{background:#8de5d8;color:#102b38;border-color:#8de5d8}.impact-note{font-size:14px;margin:0;max-width:50ch}.commercial-path{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 0}.commercial-path h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px}.commercial-path p{margin:0 0 8px}.commercial-path .button{flex-shrink:0}
     @media(max-width:680px){main{padding-top:25px}.impact-hero{min-height:0;padding:28px 20px}.commercial-path{align-items:stretch;flex-direction:column}.impact-hero h1{font-size:clamp(35px,10vw,52px)}}
-  </style>
+  
+/* ORQEVIA public monochrome design candidate. */
+:root{color-scheme:light dark;--ui-bg:#FFFFFF;--ui-surface:#F7F7F7;--ui-raised:#EEEEEE;--ui-ink:#141414;--ui-muted:#525252;--ui-line:#D4D4D4;--ui-control:#767676;--ui-action:#141414;--ui-action-ink:#FFFFFF}
+@media(prefers-color-scheme:dark){:root{--ui-bg:#000000;--ui-surface:#0B0B0B;--ui-raised:#1A1A1A;--ui-ink:#FFFFFF;--ui-muted:#B3B3B3;--ui-line:#303030;--ui-control:#777777;--ui-action:#FFFFFF;--ui-action-ink:#000000}}
+body{background:var(--ui-bg);color:var(--ui-ink);font-size:1.0625rem;line-height:1.65}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}
+header,.card,.contact{background:var(--ui-surface);border-color:var(--ui-line)}
+.brand,.contact a,footer a{color:var(--ui-ink)}.company,.eyebrow,.intro,.card p,.notice,footer{color:var(--ui-muted)}
+.company,.eyebrow,footer{font-size:.875rem}.card p,.notice{font-size:1rem}
+.button{display:inline-flex;align-items:center;justify-content:center;font-size:1rem;min-height:44px;border-color:var(--ui-control);text-align:center}
+.primary{background:var(--ui-action);color:var(--ui-action-ink)}.secondary{background:var(--ui-surface);color:var(--ui-ink)}
+.notice{background:var(--ui-raised);border-left-color:var(--ui-control)}footer{border-color:var(--ui-line)}
+.impact-hero{background:#000000;color:#FFFFFF}.impact-hero::after{background:linear-gradient(90deg,#000000 0%,#000000e8 58%,#00000066 100%),repeating-linear-gradient(90deg,#303030 0 12px,#1A1A1A 12px 20px)}
+.impact-hero .eyebrow,.impact-hero .intro,.impact-note{color:#B3B3B3}.impact-note{font-size:1rem}
+.impact-hero .primary{background:#FFFFFF;color:#000000;border-color:#FFFFFF}.impact-hero .secondary{background:#0B0B0B;color:#FFFFFF;border-color:#777777}
+.impact-hero a:focus-visible{outline-color:#FFFFFF}
+</style>
 </head>
 <body>
   <header><div class="wrap">
