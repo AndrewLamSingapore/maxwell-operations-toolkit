@@ -6,6 +6,9 @@ from playwright.async_api import async_playwright
 
 ORIGIN = "http://127.0.0.1:8765"
 OUT = Path("maxwell-browser-evidence")
+SECURITY_HEADERS = {h["key"].lower(): h["value"] for rule in json.loads(Path("vercel.json").read_text()).get("headers", []) if rule["source"] == "/(.*)" for h in rule["headers"]}
+AXE_URL = ORIGIN + "/__audit_axe.js"
+AXE_SOURCE = Path("/tmp/qa-axe/node_modules/axe-core/axe.min.js").read_text(encoding="utf-8")
 
 async def main():
     OUT.mkdir(exist_ok=True)
@@ -19,13 +22,17 @@ async def main():
                         for path in ("/", "/workload.html", "/workload-zh.html"):
                             context = await browser.new_context(viewport={"width": width, "height": 900}, color_scheme=scheme, reduced_motion="reduce", service_workers="block")
                             async def local_only(route):
-                                if route.request.url.startswith(ORIGIN + "/") and route.request.method in ("GET", "HEAD"):
-                                    await route.continue_()
+                                if route.request.url == AXE_URL and route.request.method == "GET":
+                                    await route.fulfill(status=200, content_type="application/javascript", body=AXE_SOURCE)
+                                elif route.request.url.startswith(ORIGIN + "/") and route.request.method in ("GET", "HEAD"):
+                                    response = await route.fetch(max_redirects=0)
+                                    await route.fulfill(response=response, headers={**response.headers, **SECURITY_HEADERS})
                                 else:
                                     await route.abort()
                             await context.route("**/*", local_only)
                             page = await context.new_page()
                             errors = []
+                            await page.add_init_script("""() => { window.__cspViolations = []; document.addEventListener("securitypolicyviolation", e => window.__cspViolations.push({directive:e.effectiveDirective,disposition:e.disposition})); }""")
                             page.on("pageerror", lambda error: errors.append(str(error)))
                             slug = path.strip("/").replace(".html", "") or "home"
                             name = f"{engine}-{scheme}-{width}-{slug}"
@@ -33,6 +40,8 @@ async def main():
                             try:
                                 response = await page.goto(ORIGIN + path)
                                 assert response and response.ok
+                                for key, value in SECURITY_HEADERS.items():
+                                    assert (await response.header_value(key)) == value, key
                                 await page.locator("h1").wait_for()
                                 await page.evaluate("document.fonts.ready")
                                 row["overflow_px"] = await page.evaluate("Math.max(0,document.documentElement.scrollWidth-innerWidth)")
@@ -57,7 +66,7 @@ async def main():
                                     assert await page.locator("#crew-rows tr").count() > 0
                                     await page.locator("button[type=submit]").click()
                                     assert await out.inner_text()
-                                await page.add_script_tag(path="/tmp/qa-axe/node_modules/axe-core/axe.min.js")
+                                await page.add_script_tag(url=AXE_URL)
                                 findings = await page.evaluate("""async () => {
                                   const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});
                                   return {violations:r.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),incomplete:r.incomplete.map(v=>v.id)};
@@ -67,6 +76,8 @@ async def main():
                                 assert all(c["font"] >= 16 and c["height"] >= 44 for c in row["controls"]), row["controls"]
                                 assert not findings["violations"], findings["violations"]
                                 assert not errors, errors
+                                row["csp_violations"] = await page.evaluate("window.__cspViolations || []")
+                                assert not row["csp_violations"], row["csp_violations"]
                                 row["passed"] = True
                             except Exception as exc:
                                 row["passed"] = False
