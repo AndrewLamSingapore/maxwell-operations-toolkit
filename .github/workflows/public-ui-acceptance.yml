@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'public/**'
+      - 'vercel.json'
       - 'scripts/public-ui-acceptance.py'
       - '.github/workflows/public-ui-acceptance.yml'
   workflow_dispatch:
