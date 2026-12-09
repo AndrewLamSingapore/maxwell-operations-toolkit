@@ -1,0 +1,12 @@
+# Maxwell Operations Toolkit
+
+> Educational container workload and quotation-estimation prototype associated with Maxwell Excel Service Pte. Ltd., Singapore. Calculations use illustrative assumptions and are not live commercial quotations or measured business outcomes.
+
+## Public resources
+- [Toolkit overview](https://maxwell-operations-toolkit.vercel.app/): learning project and service enquiry path.
+- [Workload lab](https://maxwell-operations-toolkit.vercel.app/workload.html): browser-local educational calculations, no account required.
+- [中文工作量实验](https://maxwell-operations-toolkit.vercel.app/workload-zh.html): Chinese learning experience.
+- [Source and limitations](https://github.com/AndrewLamSingapore/maxwell-operations-toolkit): implementation, assumptions and tests.
+- [Company services and enquiries](https://authority-engine-app.vercel.app/maxwell-excel): separate commercial enquiry pathway.
+
+This file is a voluntary navigation aid, not evidence of search indexing, AI ingestion, production acceptance or commercial rates.
