@@ -145,3 +145,8 @@ python -I -S release/maxwell.pyz --operation unstuff --size 40ft --cartons 800 -
 Copy the `.pyz` file and separately trusted SHA-256 receipt to another machine with Python 3.10+. No pip, setuptools, Node.js, model, account or internet is required to execute the estimator. The optional editable install still exists. The portable regression compares the source and archived execution with site-packages excluded, verifies reproducible contents and invalid input rejection. This is not a test of every physical device or its network isolation. Only the teaching policy is bundled; private policy and commercial records are excluded. Browser interfaces remain separate.
 
 中文说明：无需安装第三方 Python 包。使用 Python 3.10 或更新版本执行 `.pyz` 文件即可运行教学估算器。仅包含虚构教学参数，不用于商业报价。
+
+
+## Technical interview and independent reproduction
+
+[Technical assessment, reproduction exercise and reviewer criteria](TECHNICAL_ASSESSMENT.md). Independent execution and interview results are not yet certified.
