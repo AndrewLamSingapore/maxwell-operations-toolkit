@@ -1,5 +1,18 @@
 # Maxwell Operations Toolkit
 
+> English: [README.md](README.md)
+
+## 初次访问
+
+这个 Python 学习工具包演示如何根据集装箱处理作业输入，生成可解释的示例性作业量或成本估算。它与 Maxwell 的实际运营记录及商业报价相互独立。
+
+[试用作业量实验室](https://maxwell-operations-toolkit.vercel.app/workload.html) · [计算假设](docs/ASSUMPTIONS.md) · [独立运营案例](https://authority-engine-app.vercel.app/maxwell-excel)
+
+**当前边界：** 教学假设为虚构，不使用实际费率或客户记录，也不是在线报价系统。
+
+[浏览完整作品集](https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/README.zh-CN.md#精选项目)。
+
+
 [**打开已发布的学习项目页面**](https://maxwell-operations-toolkit.vercel.app/) · [**试用本地作业量实验室**](https://maxwell-operations-toolkit.vercel.app/workload.html) · [**试用独立浏览器演示**](https://authority-engine-app.vercel.app/maxwell-excel) · [**查看 Python 源码**](https://github.com/AndrewLamSingapore/maxwell-operations-toolkit)
 
 **里程碑 1：可运行的 Python 集装箱报价估算器**
