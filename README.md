@@ -2,6 +2,17 @@
 
 > 简体中文：[README.zh-CN.md](README.zh-CN.md)
 
+## First-time visitor
+
+This Python learning toolkit demonstrates how container-handling job inputs can produce an explainable illustrative workload or cost estimate. It is separate from actual Maxwell operating records and commercial quotations.
+
+[Try the workload lab](https://maxwell-operations-toolkit.vercel.app/workload.html) · [Calculation assumptions](docs/ASSUMPTIONS.md) · [Separate operations case](https://authority-engine-app.vercel.app/maxwell-excel)
+
+**What is established:** Teaching assumptions are invented; the toolkit does not use actual rates or customer records and is not a live quoting system.
+
+[Browse the complete portfolio](https://github.com/AndrewLamSingapore#selected-projects).
+
+
 [**Open the published learning-project page**](https://maxwell-operations-toolkit.vercel.app/) · [**Try the local workload lab**](https://maxwell-operations-toolkit.vercel.app/workload.html) · [**Try the separate browser demonstration**](https://authority-engine-app.vercel.app/maxwell-excel) · [**Inspect the Python source**](https://github.com/AndrewLamSingapore/maxwell-operations-toolkit)
 
 **Milestone 1: runnable Python container quotation estimator**
