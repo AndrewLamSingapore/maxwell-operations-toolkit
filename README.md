@@ -23,7 +23,7 @@ An original learning project for **Maxwell Excel Service Pte. Ltd.**, Singapore.
 
 [Portfolio public Trust Centre](https://authority-engine-app.vercel.app/about#trust) · [Dated public browser audit history](https://github.com/AndrewLamSingapore/authority-engine/actions/workflows/live-public-browser-evidence.yml) · [Ecosystem evidence profile](https://github.com/AndrewLamSingapore).
 
-Authority Engine's live browser evidence pipeline captures its public production surface using Chromium and WebKit. Its permanent navigation and recurring checks are tracked in [PR #181](https://github.com/AndrewLamSingapore/authority-engine/pull/181). These links are a shared discovery pathway, not a claim that this repository's latest deployed revision was tested by that pipeline. Inspect the owning project's source, current CI and deployment separately. No private data, runtime authority or product ownership is transferred.
+Authority Engine's [browser audit pipeline](https://github.com/AndrewLamSingapore/authority-engine/pull/181) checks its own public surface. This project's current deployment and CI require separate verification.
 
 ## How it works — public engine and evidence
 
@@ -134,15 +134,6 @@ The Python toolkit and browser workload demonstration remain educational prototy
 
 The practical estimator and its explainable calculations remain the priority. Use restrained diagrams, clearly labelled synthetic examples and the separate public portfolio for visual storytelling. Do not use generated or edited imagery as proof of actual jobs or measured business outcomes.
 
-<!-- portfolio-cinematic-alignment-20261202 -->
-## The wider journey — from experience to possibility
-
-Practical Python learning from container workload and operational decisions; illustrative estimates are not quotations. This is one chapter in Andrew Lam's wider work connecting operations experience, applied AI, scientific curiosity and ongoing cloud engineering learning.
-
-[Follow the cinematic journey](https://authority-engine-app.vercel.app/cinematic) · [Inspect operating evidence](https://authority-engine-app.vercel.app/evidence) · [Explore the complete GitHub portfolio](https://github.com/AndrewLamSingapore) · [Connect on LinkedIn](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/)
-
-Sky Tablet's Project Genesis and Authority Engine's updated cinematic journey have been merged in source; deployment and independent acceptance remain separate. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
-<!-- /portfolio-cinematic-alignment-20261202 -->
 
 ## Independent portable Python application / 独立 Python 应用
 
