@@ -69,3 +69,41 @@ status:zh.status(true),none:zh.comparison(null),recommended:zh.comparison(compar
         self.assertIn('src="./workload.mjs"',page)
         self.assertIn('href="./workload.html"',page)
         self.assertIn('aria-live="polite"',page)
+
+
+    def test_workload_stays_visible_when_comparison_input_is_invalid(self):
+        script = """import assert from 'node:assert/strict';
+for (const lang of ['en', 'zh-CN']) {
+  const nodes = { result: {textContent:''}, comparison: {textContent:''},
+    tbody: {children:[], replaceChildren(){this.children=[];}, append(child){this.children.push(child);}} };
+  const fields = {cartons:{value:'800'},skus:{value:'20'},crew:{value:'4'},special:{checked:false},maximum:{value:'8'},target:{value:'4'}};
+  const events = {};
+  const form = {elements:fields,addEventListener(type,fn){events[type]=fn;}};
+  globalThis.document = {
+    documentElement:{lang},
+    querySelector(id){return {'#workload-form':form,'#workload-result':nodes.result,'#crew-comparison':nodes.comparison,'#crew-rows':nodes.tbody}[id];},
+    createElement(){return {textContent:'',children:[],append(child){this.children.push(child);}};}
+  };
+  const {workloadCopy,workload} = await import('./public/workload.mjs?lang='+lang);
+  const copy = workloadCopy(lang);
+  const valid = copy.result(workload(800,20,4));
+  assert.equal(nodes.result.textContent,valid);
+  assert.equal(nodes.tbody.children.length,8);
+  fields.target.value = '';
+  events.input();
+  assert.equal(nodes.result.textContent,valid);
+  assert.equal(nodes.tbody.children.length,0);
+  assert.match(nodes.comparison.textContent,lang==='en'?/Target must be/:/目标时长/);
+  fields.target.value='4';
+  events.input();
+  assert.equal(nodes.tbody.children.length,8);
+  fields.cartons.value='';
+  events.input();
+  assert.notEqual(nodes.result.textContent,valid);
+  assert.equal(nodes.comparison.textContent,copy.unavailable);
+  assert.equal(nodes.tbody.children.length,0);
+}
+delete globalThis.document;
+"""
+        subprocess.run(["node", "--input-type=module", "-e", script],
+                       cwd=ROOT, capture_output=True, text=True, check=True, timeout=20)
