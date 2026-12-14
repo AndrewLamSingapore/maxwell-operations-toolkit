@@ -1,3 +1,5 @@
+[![Maxwell Operations Toolkit](docs/repository-banner.svg)](https://maxwell-operations-toolkit.vercel.app/)
+
 # Maxwell Operations Toolkit
 
 **Make container workloads measurable. Make estimates explainable.**
