@@ -217,3 +217,16 @@ class CrewComparisonTests(unittest.TestCase):
         for maximum, target in [(0, 4), (65, 4), (4, 0), (4, "4.25"), (4, 169)]:
             with self.subTest(maximum=maximum, target=target), self.assertRaises(QuoteValidationError):
                 compare_crews(request, POLICY, maximum, target)
+
+    def test_target_validation_is_independent_of_decimal_context(self):
+        from decimal import Inexact, Rounded
+        from maxwell_toolkit.estimator import compare_crews
+        request = QuoteRequest("stuff", "20ft", 800, 20, 4)
+        expected = compare_crews(request, POLICY, 8, "168")
+        with localcontext() as context:
+            context.prec = 1
+            context.traps[Inexact] = True
+            context.traps[Rounded] = True
+            self.assertEqual(compare_crews(request, POLICY, 8, "168"), expected)
+            with self.assertRaises(QuoteValidationError):
+                compare_crews(request, POLICY, 8, "167.75")

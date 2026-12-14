@@ -227,8 +227,10 @@ def compare_crews(request: QuoteRequest, policy: EstimatorPolicy, max_crew: int,
     """Enumerate a bounded teaching scenario; never assert site feasibility."""
     maximum = _positive_int(max_crew, "Maximum crew")
     target = _decimal(target_hours, "Target hours")
-    if maximum > 64 or not Decimal("0.5") <= target <= Decimal("168") or target % Decimal("0.5"):
-        raise QuoteValidationError("Use 1–64 crew members and a target of 0.5–168 hours in half-hour steps.")
+    # Target validation must not inherit a caller's precision or trap settings.
+    with localcontext(Context(prec=28, rounding=ROUND_HALF_UP)):
+        if maximum > 64 or not Decimal("0.5") <= target <= Decimal("168") or target % Decimal("0.5"):
+            raise QuoteValidationError("Use 1–64 crew members and a target of 0.5–168 hours in half-hour steps.")
     rows = []
     for crew in range(1, maximum + 1):
         estimate = estimate_quote(replace(request, crew_size=crew), policy)
