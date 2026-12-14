@@ -7,6 +7,8 @@ commercial rate card and no customer or shipment data is stored.
 from __future__ import annotations
 
 import json
+import os
+import stat
 from dataclasses import dataclass, replace
 from decimal import Context, Decimal, DecimalException, InvalidOperation, ROUND_CEILING, ROUND_HALF_UP, localcontext
 from pathlib import Path
@@ -130,8 +132,25 @@ def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 def load_policy(path: Path) -> EstimatorPolicy:
     try:
-        with path.open("rb") as file:
-            raw = file.read(MAX_POLICY_BYTES + 1)
+        if isinstance(path, Path):
+            # Reject special files before opening them; on POSIX a nonblocking
+            # descriptor also prevents a swapped-in FIFO from hanging the CLI.
+            if not stat.S_ISREG(path.stat().st_mode):
+                raise QuoteValidationError("Policy must be a regular file.")
+            flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+            descriptor = os.open(path, flags)
+            try:
+                if not stat.S_ISREG(os.fstat(descriptor).st_mode):
+                    raise QuoteValidationError("Policy must be a regular file.")
+                with os.fdopen(descriptor, "rb", closefd=False) as file:
+                    raw = file.read(MAX_POLICY_BYTES + 1)
+            finally:
+                os.close(descriptor)
+        else:
+            # importlib.resources may supply a ZIP-backed Traversable for the
+            # bundled portable application rather than a filesystem Path.
+            with path.open("rb") as file:
+                raw = file.read(MAX_POLICY_BYTES + 1)
         if len(raw) > MAX_POLICY_BYTES:
             raise QuoteValidationError("Policy file exceeds prototype size limit.")
         data = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object, parse_float=Decimal)
