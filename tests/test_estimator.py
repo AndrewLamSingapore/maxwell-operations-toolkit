@@ -136,6 +136,12 @@ class CLITests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["crew_size"], 4)
 
+    def test_cli_json_requires_complete_inputs_without_prompts(self):
+        result = self.run_cli("--json", input_text="")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("Provide all five", result.stderr)
+
     def test_cli_error(self):
         result = self.run_cli("--operation", "stuff", "--size", "20ft", "--cartons", "bad", "--skus", "3", "--crew", "2")
         self.assertEqual(result.returncode, 2)

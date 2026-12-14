@@ -59,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     parameters = (args.operation, args.size, args.cartons, args.skus, args.crew)
-    if any(value is not None for value in parameters) and not all(value is not None for value in parameters):
+    if (args.json or any(value is not None for value in parameters)) and not all(value is not None for value in parameters):
         parser.error("Provide all five inputs: --operation, --size, --cartons, --skus, and --crew.")
 
     try:
