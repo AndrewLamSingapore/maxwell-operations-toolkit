@@ -72,6 +72,16 @@ class PolicyTests(unittest.TestCase):
     def test_load_demo(self):
         self.assertEqual(POLICY.hourly_rate_sgd, Decimal("18.00"))
 
+    def test_mapping_and_constructor_share_numeric_validation(self):
+        values = dict(POLICY.__dict__, hourly_rate_sgd="18.00")
+        self.assertEqual(EstimatorPolicy.from_mapping(values), EstimatorPolicy(**values))
+        for value in (True, "NaN", "1e999", "0", "-1"):
+            with self.subTest(value=value):
+                invalid = dict(values, hourly_rate_sgd=value)
+                for construct in (EstimatorPolicy.from_mapping, lambda fields: EstimatorPolicy(**fields)):
+                    with self.assertRaisesRegex(QuoteValidationError, "hourly_rate_sgd"):
+                        construct(invalid)
+
     def test_unknown_policy_field(self):
         values = json.loads((ROOT / "config" / "demo_policy.json").read_text())
         values["unknown"] = 1

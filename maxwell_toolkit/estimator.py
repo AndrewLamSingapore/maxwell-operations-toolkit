@@ -106,7 +106,8 @@ class EstimatorPolicy:
             raise QuoteValidationError(
                 f"Policy fields mismatch: missing={missing}, unexpected={extra}."
             )
-        return cls(**{name: _decimal(values[name], name) for name in field_names})
+        # The dataclass constructor is the sole numeric normalization boundary.
+        return cls(**{name: values[name] for name in field_names})
 
     def __post_init__(self) -> None:
         for name in self.__dataclass_fields__:
