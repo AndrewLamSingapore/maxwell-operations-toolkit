@@ -59,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     parameters = (args.operation, args.size, args.cartons, args.skus, args.crew)
-    if (args.json or any(value is not None for value in parameters)) and not all(value is not None for value in parameters):
+    if (args.json or args.special_handling or any(value is not None for value in parameters)) and not all(value is not None for value in parameters):
         parser.error("Provide all five inputs: --operation, --size, --cartons, --skus, and --crew.")
 
     try:
@@ -85,7 +85,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Mobilisation: SGD {estimate.mobilisation_fee_sgd:.2f}")
         print(f"Markup: SGD {estimate.markup_sgd:.2f}")
         print(f"Preliminary total: SGD {estimate.estimated_total_sgd:.2f} (excludes GST and other charges)")
-        print("All rates are demonstrative. Operator review required before any quotation.")
+        print("Bundled demonstration policy used." if args.policy == DEMO_POLICY else "Operator-supplied policy used; rates are not independently verified.")
+        print("Operator review required before any quotation.")
     return 0
 
 
