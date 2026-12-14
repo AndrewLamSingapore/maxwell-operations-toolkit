@@ -1,6 +1,7 @@
 """Unit and command-line tests. No real customer data."""
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -129,6 +130,7 @@ class CLITests(unittest.TestCase):
             capture_output=True,
             text=True,
             check=False,
+            timeout=10,
         )
 
     def test_cli_json(self):
@@ -141,6 +143,18 @@ class CLITests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, "")
         self.assertIn("Provide all five", result.stderr)
+
+    def test_special_handling_flag_requires_job_inputs(self):
+        result = self.run_cli("--special-handling", input_text="")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("Provide all five", result.stderr)
+
+    def test_cli_custom_policy_disclosure(self):
+        result = self.run_cli("--operation", "stuff", "--size", "20ft", "--cartons", "100", "--skus", "2", "--crew", "2", "--policy", str(ROOT / "config" / "demo_policy.json"))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Operator-supplied policy used", result.stdout)
+        self.assertNotIn("Bundled demonstration policy used", result.stdout)
 
     def test_cli_error(self):
         result = self.run_cli("--operation", "stuff", "--size", "20ft", "--cartons", "bad", "--skus", "3", "--crew", "2")
@@ -176,6 +190,24 @@ class BoundaryTests(unittest.TestCase):
                 path.write_bytes(raw)
                 with self.assertRaises(QuoteValidationError):
                     load_policy(path)
+
+    def test_policy_rejects_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(QuoteValidationError, "regular file"):
+                load_policy(Path(directory))
+
+    @unittest.skipUnless(hasattr(os, "mkfifo"), "requires POSIX FIFO support")
+    def test_cli_rejects_fifo_without_waiting_for_writer(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "policy.json"
+            os.mkfifo(path)
+            result = subprocess.run(
+                [sys.executable, "-m", "maxwell_toolkit", "--operation", "stuff", "--size", "20ft", "--cartons", "100", "--skus", "2", "--crew", "2", "--policy", str(path), "--json"],
+                cwd=ROOT, capture_output=True, text=True, check=False, timeout=5,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertIn("regular file", result.stderr)
 
     def test_numeric_bounds(self):
         for value in ("1e999999", "1e-999999", "1.2345678901234567890", "9" * 65):
