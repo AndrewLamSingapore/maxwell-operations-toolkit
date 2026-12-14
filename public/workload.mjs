@@ -61,6 +61,12 @@ if (typeof document !== 'undefined') {
     try {
       const v = workload(form.elements.cartons.value, form.elements.skus.value, form.elements.crew.value, form.elements.special.checked);
       result.textContent = copy.result(v);
+    } catch (error) {
+      result.textContent = copy.error(error);
+      comparison.textContent = copy.unavailable;
+      return;
+    }
+    try {
       const plan = compareCrews(form.elements.cartons.value, form.elements.skus.value, form.elements.maximum.value, form.elements.target.value, form.elements.special.checked);
       comparison.textContent = copy.comparison(plan.recommendedCrew);
       for (const row of plan.rows) {
@@ -70,7 +76,7 @@ if (typeof document !== 'undefined') {
         }
         tbody.append(tr);
       }
-    } catch (error) { result.textContent = copy.error(error); comparison.textContent = copy.unavailable; }
+    } catch (error) { comparison.textContent = copy.error(error); }
   }
   form.addEventListener('input', render);
   form.addEventListener('submit', event => { event.preventDefault(); render(); });
