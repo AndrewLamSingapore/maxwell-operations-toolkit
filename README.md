@@ -19,12 +19,6 @@ This Python learning toolkit demonstrates how container-handling job inputs can 
 
 An original learning project for **Maxwell Excel Service Pte. Ltd.**, Singapore. It translates Python fundamentals—input, strings, loops, functions, validation, error handling and testing—into a transparent container-handling estimator. This is an **illustrative prototype**, not a commercial quoting system or deployed AI product.
 
-## Public verification pathway
-
-[Portfolio public Trust Centre](https://authority-engine-app.vercel.app/about#trust) · [Dated public browser audit history](https://github.com/AndrewLamSingapore/authority-engine/actions/workflows/live-public-browser-evidence.yml) · [Ecosystem evidence profile](https://github.com/AndrewLamSingapore).
-
-Authority Engine's [browser audit pipeline](https://github.com/AndrewLamSingapore/authority-engine/pull/181) checks its own public surface. This project's current deployment and CI require separate verification.
-
 ## How it works — public engine and evidence
 
 **Explainable Python learning toolkit for 20ft/40ft container workload estimates, input validation and illustrative cost breakdowns.**
