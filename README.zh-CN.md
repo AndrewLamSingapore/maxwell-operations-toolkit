@@ -8,7 +8,7 @@
 
 ## 初次访问
 
-这个 Python 学习工具包演示如何根据集装箱处理作业输入，生成可解释的示例性作业量或成本估算。它与 Maxwell 的实际运营记录及商业报价相互独立。
+这个 Python 学习工具包用于估算 20 英尺或 40 英尺集装箱处理作业。在作业量实验室输入箱数、SKU 数、人员数量及处理类别，即可查看示例工时与成本明细。Maxwell 真实运营案例独立展示。
 
 [试用作业量实验室](https://maxwell-operations-toolkit.vercel.app/workload.html) · [计算假设](docs/ASSUMPTIONS.md) · [独立运营案例](https://authority-engine-app.vercel.app/maxwell-excel)
 
