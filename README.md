@@ -8,7 +8,7 @@
 
 ## First-time visitor
 
-This Python learning toolkit demonstrates how container-handling job inputs can produce an explainable illustrative workload or cost estimate. It is separate from actual Maxwell operating records and commercial quotations.
+Estimate a 20ft or 40ft container-handling job with a Python learning toolkit. Enter carton count, SKU count, crew size and handling category in the workload lab to see an illustrative breakdown of worker-hours and costs. The real Maxwell operating case is separate.
 
 [Try the workload lab](https://maxwell-operations-toolkit.vercel.app/workload.html) · [Calculation assumptions](docs/ASSUMPTIONS.md) · [Separate operations case](https://authority-engine-app.vercel.app/maxwell-excel)
 
