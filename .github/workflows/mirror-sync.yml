@@ -16,23 +16,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Sync Gitee
         env:
-          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
-        run: |
-          if [ -n "$GITEE_TOKEN" ]; then
-            git remote add gitee "https://AndrewLamSingapore:${GITEE_TOKEN}@gitee.com/AndrewLamSingapore/maxwell-operations-toolkit.git"
-            git push gitee HEAD:refs/heads/main
-          else
-            echo "GITEE_TOKEN not set; skipping Gitee sync"
-          fi
+          MIRROR_PROVIDER: gitee
+          MIRROR_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: sh scripts/mirror-push.sh
       - name: Sync AtomGit
         env:
-          ATOMGIT_TOKEN: ${{ secrets.ATOMGIT_TOKEN }}
-        run: |
-          if [ -n "$ATOMGIT_TOKEN" ]; then
-            git remote add atomgit "https://oauth2:${ATOMGIT_TOKEN}@atomgit.com/AndrewLamSingapore/maxwell-operations-toolkit.git"
-            git push atomgit HEAD:refs/heads/main
-          else
-            echo "ATOMGIT_TOKEN not set; skipping AtomGit sync"
-          fi
+          MIRROR_PROVIDER: atomgit
+          MIRROR_TOKEN: ${{ secrets.ATOMGIT_TOKEN }}
+        run: sh scripts/mirror-push.sh
