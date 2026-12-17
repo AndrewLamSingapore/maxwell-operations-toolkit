@@ -25,4 +25,6 @@ jobs:
         run: node --version
       - name: Unit and CLI tests (standard library, no site packages)
         run: python -S -m unittest discover -s tests -v
-
+      - name: Verify mirror credential isolation with synthetic values
+        if: matrix.python-version == '3.12'
+        run: sh scripts/test-mirror-credentials.sh
