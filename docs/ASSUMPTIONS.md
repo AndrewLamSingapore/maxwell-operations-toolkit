@@ -12,3 +12,5 @@ The inputs `operation` and `container_size` are displayed but do not alter the f
 
 To validate a future model, compare anonymised estimates against real jobs, record estimator error by job type and hold out test data. Do not publicly claim savings or improved accuracy before they have been measured.
 
+
+See the [proposed local operational measurement protocol](OPERATIONAL-MEASUREMENT.md) for the bounded offline holdout evaluator and acceptance boundaries.
