@@ -48,16 +48,3 @@ Require a live source walkthrough and a small modification in a disposable check
 Invented teaching policy; not actual pricing, productivity measurement, savings or commercial quotation.
 
 [Public CI history](https://github.com/AndrewLamSingapore/maxwell-operations-toolkit/actions) is separate from this assessment. Existing CI evidence must be tied to the exact tested revision. Owner self-test, AI-assisted review, independently reproduced code and independently assessed personal competency are distinct.
-
-## Reviewer record (not yet completed)
-
-| Field | Result |
-| --- | --- |
-| Reviewer and independence | Not recorded |
-| Commit / OS / dependency versions | Not recorded |
-| Commands / actual outcomes / artifact links | Not executed in this assessment |
-| Reproduction verdict | Not assessed |
-| Interview score / live modification | Not assessed |
-| Authorship and AI assistance disclosure | Confirm with candidate and commit evidence |
-| Discrepancies and follow-up | Not assessed |
-
