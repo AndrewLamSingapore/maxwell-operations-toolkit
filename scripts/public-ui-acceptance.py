@@ -66,6 +66,17 @@ async def main():
                                     assert await page.locator("#crew-rows tr").count() > 0
                                     await page.locator("button[type=submit]").click()
                                     assert await out.inner_text()
+                                assert await page.locator("main details").count() == 0, "Expandable public content"
+                                concealed = await page.locator("main").evaluate("""root => [...root.querySelectorAll('h1,h2,h3,h4,p,li,dt,dd,figcaption,label')].filter(el => {
+                                  if (!el.textContent.trim() || el.closest('.sr-only,.visually-hidden,svg')) return false;
+                                  for (let n=el;n;n=n.parentElement) {
+                                    const s=getComputedStyle(n);
+                                    if (n.hidden || n.getAttribute('aria-hidden')==='true' || s.display==='none' || ['hidden','collapse'].includes(s.visibility) || s.contentVisibility==='hidden' || Number(s.opacity)===0) return true;
+                                  }
+                                  return false;
+                                }).map(el=>el.textContent.trim().slice(0,100))""")
+                                row["concealed_public_content"] = concealed
+                                assert not concealed, concealed
                                 await page.add_script_tag(url=AXE_URL)
                                 findings = await page.evaluate("""async () => {
                                   const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});
