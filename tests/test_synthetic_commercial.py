@@ -6,7 +6,7 @@ from pathlib import Path
 from maxwell_toolkit.estimator import load_policy
 from maxwell_toolkit.synthetic_commercial import EVALUATION_SEEDS, FOLLOWUP_SEEDS, run_synthetic_benchmark
 
-POLICY = load_policy(Path(__file__).resolve().parent.parent / "config" / "demo_policy.json")
+POLICY = load_policy(Path(__file__).resolve().parent.parent / "maxwell_toolkit" / "demo_policy.json")
 
 
 class SyntheticCommercialTests(unittest.TestCase):

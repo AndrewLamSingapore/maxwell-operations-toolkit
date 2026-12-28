@@ -6,7 +6,7 @@ from pathlib import Path
 from maxwell_toolkit.estimator import QuoteRequest, QuoteValidationError, load_policy
 from maxwell_toolkit.scenario_frontier import scenario_frontier
 
-POLICY = load_policy(Path(__file__).resolve().parents[1] / "config/demo_policy.json")
+POLICY = load_policy(Path(__file__).resolve().parents[1] / "maxwell_toolkit/demo_policy.json")
 
 
 class ScenarioFrontierTests(unittest.TestCase):
