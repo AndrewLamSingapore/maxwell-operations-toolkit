@@ -26,6 +26,8 @@ class PortableApplicationTests(unittest.TestCase):
             with zipfile.ZipFile(first) as archive:
                 self.assertEqual(set(archive.namelist()), set(FILES) | {"__main__.py"})
                 self.assertIsNone(archive.testzip())
+                self.assertEqual(archive.read("maxwell_toolkit/demo_policy.json"),
+                                 (ROOT / "maxwell_toolkit/demo_policy.json").read_bytes())
             # Run without site-packages, user environment or source checkout
             # on the module search path. No install or pip invocation.
             source = subprocess.run([sys.executable, "-S", "-m", "maxwell_toolkit", *ARGS],

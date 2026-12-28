@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @unittest.skipUnless(shutil.which("node"), "Node.js required for browser parity test")
 class BrowserWorkloadParity(unittest.TestCase):
     def test_browser_policy_parity(self):
-        policy = load_policy(ROOT / "config" / "demo_policy.json")
+        policy = load_policy(ROOT / "maxwell_toolkit" / "demo_policy.json")
         cases = [[c, s, n, special] for c, s in [(1,1),(70,1),(200,5),(800,20),(10000,100),(1000000,1000000)] for n in [1,3,4,20] for special in [False,True]]
         script = """import {workload} from './public/workload.mjs';
 const cases=JSON.parse(process.argv[1]);
@@ -32,7 +32,7 @@ console.log(JSON.stringify(cases.map(c=>workload(...c))));
 
     def test_crew_comparison_python_browser_parity(self):
         from maxwell_toolkit.estimator import compare_crews
-        policy = load_policy(ROOT / "config" / "demo_policy.json")
+        policy = load_policy(ROOT / "maxwell_toolkit" / "demo_policy.json")
         cases = [[c, s, n, target, special] for c, s in [(1, 1), (70, 1), (800, 20), (1000000, 1000000)] for n in [1, 8, 64] for target in ["0.5", "4", "168"] for special in [False, True]]
         script = """import {compareCrews} from './public/workload.mjs';
 const cases=JSON.parse(process.argv[1]);

@@ -8,7 +8,7 @@ Python workload learning estimator with configurable illustrative policy, input 
 
 ## Source and architecture inspection
 
-[Demo policy](config/demo_policy.json); [assumptions](docs/ASSUMPTIONS.md); [implementation](maxwell_toolkit); [tests](tests).
+[Demo policy](maxwell_toolkit/demo_policy.json); [assumptions](docs/ASSUMPTIONS.md); [implementation](maxwell_toolkit); [tests](tests).
 
 Trace inputs, transformations, outputs, state ownership, dependency boundaries and error handling in the linked implementation. Review the owning README for broader architecture and deployment context.
 

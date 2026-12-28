@@ -10,7 +10,7 @@ from pathlib import Path
 from maxwell_toolkit.estimator import QuoteRequest, load_policy
 from maxwell_toolkit.scenario_frontier import scenario_frontier
 
-policy = load_policy(Path("config/demo_policy.json"))
+policy = load_policy(Path("maxwell_toolkit/demo_policy.json"))
 request = QuoteRequest("unstuff", "40ft", 800, 20, 4)
 scenarios = {
     "nominal": policy,

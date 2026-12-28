@@ -35,7 +35,7 @@ Authority Engine 的在线浏览器证据流水线使用 Chromium 与 WebKit 捕
 
 **决策/数据流：** 操作者输入 → 校验 → 示例性吞吐与工时 → 计费工时、人工、动员与加价 → CLI/JSON 输出 → 单独商业复核。
 
-**查看实现：** [演示策略](config/demo_policy.json)、[假设](docs/ASSUMPTIONS.md)、[Python 实现](maxwell_toolkit)、[测试](tests)。
+**查看实现：** [演示策略](maxwell_toolkit/demo_policy.json)、[假设](docs/ASSUMPTIONS.md)、[Python 实现](maxwell_toolkit)、[测试](tests)。
 
 **复现并理解其边界：** 运行 `python -m unittest discover -s tests -v`。教学假设为虚构；无真实费率、客户数据、存储、消费税、等候费或实测业务结果。
 
@@ -84,7 +84,7 @@ python -m maxwell_toolkit --operation unstuff --size 40ft --cartons 800 --skus 2
 python -m maxwell_toolkit --operation stuff --size 20ft --cartons 200 --skus 5 --crew 3 --json
 ```
 
-演示配置位于 [`config/demo_policy.json`](config/demo_policy.json)。**所有金额与吞吐假设均为教学虚构。它们不是 Maxwell 的实际费率或作业表现。** 本地实验请创建单独的 `config/private_*.json`（被 Git 忽略）并用 `--policy PATH` 传入。绝不要提交真实商业费率或客户数据。
+演示配置位于 [`maxwell_toolkit/demo_policy.json`](maxwell_toolkit/demo_policy.json)。**所有金额与吞吐假设均为教学虚构。它们不是 Maxwell 的实际费率或作业表现。** 本地实验请创建单独的 `config/private_*.json`（被 Git 忽略）并用 `--policy PATH` 传入。绝不要提交真实商业费率或客户数据。
 
 ## 中文作业量实验室 · Chinese workload lab
 

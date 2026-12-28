@@ -16,7 +16,7 @@ SECOND = "0000000000000002,stuff,20ft,200,5,3,false,4,2\n"
 
 class MeasurementTests(unittest.TestCase):
     def setUp(self):
-        self.policy = estimator.load_policy(ROOT / "config/demo_policy.json")
+        self.policy = estimator.load_policy(ROOT / "maxwell_toolkit/demo_policy.json")
 
     def test_known_synthetic_metrics(self):
         result = measurement.evaluate((HEADER + FIRST + SECOND).encode(), self.policy)
@@ -43,7 +43,7 @@ class MeasurementTests(unittest.TestCase):
             p = Path(directory) / "synthetic.csv"
             p.write_text(HEADER + FIRST, encoding="utf-8")
             source = hashlib.sha256(Path(estimator.__file__).read_bytes()).hexdigest()
-            policy = hashlib.sha256((ROOT / "config/demo_policy.json").read_bytes()).hexdigest()
+            policy = hashlib.sha256((ROOT / "maxwell_toolkit/demo_policy.json").read_bytes()).hexdigest()
             cmd = [sys.executable, "-S", "-m", "maxwell_toolkit.measurement", str(p),
                    "--estimator-sha256", source, "--policy-sha256", policy]
             valid = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=True)

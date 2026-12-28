@@ -9,7 +9,7 @@ from maxwell_toolkit.estimator import QuoteRequest, estimate_quote, compare_crew
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = json.loads((ROOT / "tests/fixtures/application_builder_benchmark.json").read_text())
-POLICY = load_policy(ROOT / "config/demo_policy.json")
+POLICY = load_policy(ROOT / "maxwell_toolkit/demo_policy.json")
 
 
 class ApplicationBuilderBenchmark(unittest.TestCase):

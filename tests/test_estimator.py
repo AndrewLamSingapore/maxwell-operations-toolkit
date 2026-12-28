@@ -19,7 +19,7 @@ from maxwell_toolkit.estimator import (
 
 
 ROOT = Path(__file__).resolve().parent.parent
-POLICY = load_policy(ROOT / "config" / "demo_policy.json")
+POLICY = load_policy(ROOT / "maxwell_toolkit" / "demo_policy.json")
 
 
 class RequestTests(unittest.TestCase):
@@ -64,9 +64,10 @@ class RequestTests(unittest.TestCase):
 
 
 class PolicyTests(unittest.TestCase):
-    def test_packaged_policy_matches_reviewed_demo_policy(self):
+    def test_cli_uses_single_packaged_demo_policy(self):
         from maxwell_toolkit.cli import DEMO_POLICY
-        self.assertEqual(DEMO_POLICY.read_bytes(), (ROOT / "config" / "demo_policy.json").read_bytes())
+        self.assertEqual(DEMO_POLICY, ROOT / "maxwell_toolkit" / "demo_policy.json")
+        self.assertFalse((ROOT / "config" / "demo_policy.json").exists())
         self.assertEqual(load_policy(DEMO_POLICY), POLICY)
 
     def test_load_demo(self):
@@ -83,19 +84,19 @@ class PolicyTests(unittest.TestCase):
                         construct(invalid)
 
     def test_unknown_policy_field(self):
-        values = json.loads((ROOT / "config" / "demo_policy.json").read_text())
+        values = json.loads((ROOT / "maxwell_toolkit" / "demo_policy.json").read_text())
         values["unknown"] = 1
         with self.assertRaisesRegex(QuoteValidationError, "unexpected"):
             EstimatorPolicy.from_mapping(values)
 
     def test_missing_policy_field(self):
-        values = json.loads((ROOT / "config" / "demo_policy.json").read_text())
+        values = json.loads((ROOT / "maxwell_toolkit" / "demo_policy.json").read_text())
         del values["hourly_rate_sgd"]
         with self.assertRaisesRegex(QuoteValidationError, "missing"):
             EstimatorPolicy.from_mapping(values)
 
     def test_rejects_invalid_rates(self):
-        values = json.loads((ROOT / "config" / "demo_policy.json").read_text())
+        values = json.loads((ROOT / "maxwell_toolkit" / "demo_policy.json").read_text())
         for name, bad in (("hourly_rate_sgd", "0"), ("markup_percent", "-1"), ("cartons_per_worker_hour", "NaN")):
             with self.subTest(name=name):
                 copy = dict(values)
@@ -161,7 +162,10 @@ class CLITests(unittest.TestCase):
         self.assertIn("Provide all five", result.stderr)
 
     def test_cli_custom_policy_disclosure(self):
-        result = self.run_cli("--operation", "stuff", "--size", "20ft", "--cartons", "100", "--skus", "2", "--crew", "2", "--policy", str(ROOT / "config" / "demo_policy.json"))
+        with tempfile.TemporaryDirectory() as directory:
+            policy = Path(directory) / "operator.json"
+            policy.write_bytes((ROOT / "maxwell_toolkit" / "demo_policy.json").read_bytes())
+            result = self.run_cli("--operation", "stuff", "--size", "20ft", "--cartons", "100", "--skus", "2", "--crew", "2", "--policy", str(policy))
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("Operator-supplied policy used", result.stdout)
         self.assertNotIn("Bundled demonstration policy used", result.stdout)

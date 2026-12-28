@@ -95,7 +95,7 @@ def main():
     parser.add_argument("--policy-sha256", required=True)
     args = parser.parse_args()
     source = Path(estimator.__file__)
-    policy_path = Path(__file__).resolve().parents[1] / "config" / "demo_policy.json"
+    policy_path = Path(__file__).resolve().parents[1] / "maxwell_toolkit" / "demo_policy.json"
     try:
         source_digest = hashlib.sha256(bounded_read(source)).hexdigest()
         policy_raw = bounded_read(policy_path, 16384)

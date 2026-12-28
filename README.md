@@ -29,7 +29,7 @@ An original learning project for **Maxwell Excel Service Pte. Ltd.**, Singapore.
 
 **Decision/data flow:** Operator inputs → validation → illustrative throughput and worker-hours → billable hours, labour, mobilisation and markup → CLI/JSON output → separate commercial review.
 
-**Inspect the implementation:** [Demo policy](config/demo_policy.json), [assumptions](docs/ASSUMPTIONS.md), [Python implementation](maxwell_toolkit), [tests](tests).
+**Inspect the implementation:** [Demo policy](maxwell_toolkit/demo_policy.json), [assumptions](docs/ASSUMPTIONS.md), [Python implementation](maxwell_toolkit), [tests](tests).
 
 **Reproduce and understand the limits:** Run `python -m unittest discover -s tests -v`. Invented teaching assumptions; no actual rates, customer data, storage, GST, waiting charges or measured business outcomes.
 
@@ -78,7 +78,7 @@ For future integrations, use `--json`:
 python -m maxwell_toolkit --operation stuff --size 20ft --cartons 200 --skus 5 --crew 3 --json
 ```
 
-The demo configuration is in [`config/demo_policy.json`](config/demo_policy.json). **All amounts and throughput assumptions are invented for teaching. They are not Maxwell's actual rates or job performance.** For local experiments, make a separate `config/private_*.json` (ignored by Git) and pass it using `--policy PATH`. Never commit actual commercial rates or customer data.
+The demo configuration is in [`maxwell_toolkit/demo_policy.json`](maxwell_toolkit/demo_policy.json). **All amounts and throughput assumptions are invented for teaching. They are not Maxwell's actual rates or job performance.** For local experiments, make a separate `config/private_*.json` (ignored by Git) and pass it using `--policy PATH`. Never commit actual commercial rates or customer data.
 
 ## 中文作业量实验室 · Chinese workload lab
 
